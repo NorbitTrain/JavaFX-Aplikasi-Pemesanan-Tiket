@@ -1,0 +1,167 @@
+.root {
+  -fx-blue: #1976d2;
+  -fx-blue-hover: #569be0;
+  -fx-orange: #ff9800;
+  -fx-orange-hover: #ffb74b;
+  -fx-light: #f5f5f5;
+  -fx-gray: #cdcdcd;
+  -fx-font-family: "Bricolage Grotesque";
+}
+
+.main-container {
+  -fx-background-color: -fx-gray;
+}
+
+.nav-bar {
+  -fx-background-color: -fx-light;
+  -fx-alignment: center_left;
+  -fx-spacing: 15px;
+  -fx-padding: 10px 20px;
+  -fx-font-family: "Bricolage Grotesque";
+  -fx-padding: 10px 25px;
+}
+
+.label-logo {
+  -fx-font-size: 18px;
+  -fx-font-weight: bold;
+}
+
+.nav-btn {
+  -fx-background-color: transparent;
+  -fx-text-fill: black;
+  -fx-font-size: 16px;
+  -fx-padding: 5px 10px;
+}
+
+.nav-btn:hover {
+  -fx-background-color: -fx-blue-hover;
+  -fx-text-fill: -fx-light;
+  -fx-background-radius: 15px;
+}
+
+.srch-bar {
+  -fx-pref-width: 250px;
+}
+
+.srch-nav {
+  -fx-background-color: -fx-light;
+  -fx-background-radius: 20px;
+  -fx-border-color: -fx-gray;
+  -fx-border-radius: 20px;
+  -fx-padding: 8px 15px 8px 35px;
+  -fx-pref-width: 250px;
+}
+
+.srch-nav:focused {
+  -fx-border-color: -fx-blue;
+  -fx-focus-color: transparent;
+  -fx-faint-focus-color: transparent;
+}
+
+.logo-srch {
+  -fx-translate-x: 10px;
+}
+
+.prof-card {
+  -fx-alignment: center;
+  -fx-spacing: 10px;
+  -fx-padding: 10px;
+}
+
+.usname-nav {
+  -fx-font-size: 14px;
+}
+
+.navout-btn {
+  -fx-pref-width: 90px;
+  -fx-pref-height: 30px;
+  -fx-background-color: -fx-blue;
+  -fx-text-fill: -fx-light;
+  -fx-font-size: 16px;
+  -fx-font-weight: bold;
+  -fx-background-radius: 12px;
+  -fx-padding: 8px 12px;
+}
+
+.navout-btn:hover {
+  -fx-background-color: -fx-orange;
+  -fx-text-fill: black;
+}
+
+.home-bg {
+  -fx-padding: 15px 30px 30px 30px;
+}
+
+.home {
+  -fx-spacing: 30px;
+}
+
+.hero-section {
+  -fx-background-color: radial-gradient(
+    center 80% 0%,
+    radius 100%,
+    #f1d2a3,
+    #82b7eb
+  );
+  -fx-padding: 20px 30px 30px 40px;
+  -fx-background-radius: 30px 80px;
+  -fx-pref-height: 300px;
+  -fx-spacing: 20px;
+}
+
+.prom-label {
+  -fx-background-color: -fx-light;
+  -fx-padding: 12px;
+  -fx-spacing: 10px;
+  -fx-pref-width: 280px;
+  -fx-max-width: 280px;
+  -fx-pref-height: 30px;
+  -fx-max-height: 30px;
+  -fx-background-radius: 18px 30px 30px 18px;
+}
+
+.top-label {
+  -fx-font-family: "serif";
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+}
+
+.hello-label {
+  -fx-font-size: 38px;
+}
+
+.big-label {
+  -fx-font-size: 38px;
+  -fx-font-weight: bold;
+}
+
+.subBig-label {
+  -fx-font-size: 20px;
+}
+
+.label-event {
+  -fx-font-size: 18px;
+  -fx-font-weight: bold;
+  -fx-padding: 0px 0px 0px 40px;
+}
+
+.konser-home {
+  -fx-padding: 0px 30px 0px 30px;
+}
+
+.event-card {
+  -fx-pref-width: 220px;
+  -fx-pref-height: 230px;
+  -fx-max-width: 220px;
+  -fx-max-height: 230px;
+  -fx-border-color: transparent;
+  -fx-border-width: 0;
+  -fx-background-color: #f3f0e5;
+  -fx-effect: dropshadow(gaussian, #e0e0e0, 15, 0, -10, -10);
+  -fx-border-radius: 20px 0px;
+  -fx-background-radius: 20px 0px;
+}
+
+.foto-event {
+  -fx-pref-height: 120px;
+}

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import java.net.URL?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.pemesanantiket.controller.DbPelanggan" styleClass="main-container">
+  <stylesheets>
+    <URL value="@../css/dbPelanggan.css"/>
+  </stylesheets>
+  <top>
+    <HBox styleClass="nav-bar">
+      <ImageView fitHeight="35" fitWidth="35" preserveRatio="true" styleClass="nav-logo">
+        <image>
+          <Image url="@../images/Logo.png"/>
+        </image>
+      </ImageView>
+      <Label styleClass="label-logo" text="BeliTiketYuks"></Label>
+
+      <Region HBox.hgrow="ALWAYS"></Region>
+
+      <Button styleClass="nav-btn" text="Jelajah Event"></Button>
+      <Button styleClass="nav-btn" text="Tiket Saya" />
+
+      <StackPane styleClass="srch-bar">
+        <TextField styleClass="srch-nav" promptText="Cari Konser Favorit Mu!"></TextField>
+          <ImageView fitHeight="18" fitWidth="18" preserveRatio="true" styleClass="logo-srch" StackPane.alignment="CENTER_LEFT">
+            <image>
+              <Image url="@../images/search.png"/>
+            </image>
+          </ImageView>
+      </StackPane>
+
+      <Region HBox.hgrow="ALWAYS"></Region>
+
+      <HBox styleClass="prof-card">
+        <ImageView fitHeight="25" fitWidth="25" preserveRatio="true" styleClass="nav-prof">
+            <image>
+              <Image url="@../images/profile.png"/>
+            </image>
+          </ImageView>
+          <Label fx:id="usnameNav" styleClass="usname-nav" text="Nama User"></Label>
+        <Button styleClass="navout-btn" text="Logout"></Button>
+      </HBox>
+    </HBox>
+  </top>
+
+  <center>
+    <ScrollPane fitToWidth="true" styleClass="home-bg">
+      <content>
+        <VBox styleClass="home">
+          <VBox styleClass="hero-section" alignment="TOP_LEFT">
+            <HBox styleClass="prom-label">
+              <ImageView fitHeight="16" fitWidth="16" preserveRatio="true" styleClass="nav-prof">
+                <image>
+                  <Image url="@../images/ticketLogo.png"/>
+                </image>
+              </ImageView>
+              <Label styleClass="top-label" text="Platform Tiket Terpercaya Se-Dunia"></Label>
+            </HBox>
+
+            <Label fx:id="helloLabel" styleClass="hello-label" text="Hallo User"></Label>
+            <Label styleClass="big-label" text="Temukan Konser Favoritmu!"></Label>
+            <Label styleClass="subBig-label" text="Dapatkan tiket konser-konser terbaik di kotamu dengan mudah dan cepat hanya di BeliTiketYuks"></Label>
+          </VBox>
+
+          <Label styleClass="label-event" text="Konser Populer Minggu Ini"></Label>
+
+          <HBox styleClass="konser-home">
+            <VBox styleClass="event-card">
+              <Region styleClass="foto-event" prefHeight="120"></Region>
+              <Label styleClass="nama-event" text="nama event"></Label>
+              <Label styleClass="tgl-event" text="tgl event"></Label>
+              <Label styleClass="harga-dasar" text="harga dasar event"></Label>
+              <Button styleClass="beli-btn" text=""></Button>
+            </VBox>
+          </HBox>
+        </VBox>
+      </content>
+    </ScrollPane>
+  </center>
+</BorderPane>

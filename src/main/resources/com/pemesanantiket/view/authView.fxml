@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import java.net.URL?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.pemesanantiket.controller.AuthController" styleClass="main-container">
+  <stylesheets>
+    <URL value="@../css/authView.css"/>
+  </stylesheets>
+  <StackPane styleClass="auth-card">
+    <HBox>
+      <VBox fx:id="registerPane" styleClass="form-pane">
+        <Label fx:id="regLabel" styleClass="form-label" text="Daftar Akun"></Label>
+        <TextField fx:id="regUsernameField" styleClass="form-field" promptText="Masukkan Username"></TextField>
+        <PasswordField fx:id="regPasswordField" styleClass="form-field" promptText="Masukkan Password"></PasswordField>
+        <TextField fx:id="regNamaField" styleClass="form-field" promptText="Masukkan Nama Lengkap"></TextField>
+        <TextField fx:id="regNoTelpField" styleClass="form-field" promptText="Masukkan Nomor Telepon"></TextField>
+        <TextArea fx:id="regAlamatField" styleClass="form-field" promptText="Masukkan Alamat"></TextArea>
+        <Button fx:id="regButton" text="Daftar" styleClass="form-button" onAction="#regHandle"></Button>
+      </VBox>
+      <VBox fx:id="loginPane" styleClass="form-pane">
+        <Label fx:id="loginLabel" styleClass="form-label" text="Login"></Label>
+        <Region prefHeight="40"></Region>
+        <TextField fx:id="loginUsernameField" styleClass="form-field" promptText="Masukkan Username"></TextField>
+        <PasswordField fx:id="loginPasswordField" styleClass="form-field" promptText="Masukkan Password"></PasswordField>
+        <Region prefHeight="40"></Region>
+        <Button fx:id="loginButton" text="Login" styleClass="form-button" onAction="#logHandle"></Button>
+      </VBox>
+    </HBox>
+    <VBox fx:id="coverPane" styleClass="cover-pane" StackPane.alignment="CENTER_RIGHT">
+      <Label fx:id="coverLabel" text="Selamat Datang!" styleClass="cover-label"></Label>
+      <Label fx:id="coverSubLabel" text="Silahkan daftarkan diri anda di BeliTiketYuks." styleClass="cover-sub-label"></Label>
+      <Region VBox.vgrow="ALWAYS"></Region>
+      <Button fx:id="switchButton" text="Sudah Punya Akun?" styleClass="switch-button" onAction="#switchHandle"></Button>
+    </VBox>
+  </StackPane>
+</StackPane>
