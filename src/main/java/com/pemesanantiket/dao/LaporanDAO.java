@@ -51,10 +51,11 @@ public class LaporanDAO {
 
   public double getTotalPendapatan(String tanggalMulai, String tanggalSelesai) {
     double totalPendapatan = 0;
-    String sql = "SELECT SUM(dp.subtotal) AS total_pendapatan " +
+    String sql = "SELECT COALESCE(SUM(dp.subtotal), 0) AS total_pendapatan " +
         "FROM pemesanan p " +
         "JOIN detail_pemesanan dp ON p.id_pemesanan = dp.id_pemesanan " +
-        "WHERE DATE(p.tanggal_pesan) BETWEEN ? AND ?";
+        "WHERE DATE(p.tanggal_pesan) BETWEEN ? AND ?" +
+        "AND p.status = 'Lunas'";
 
     try (Connection conn = com.pemesanantiket.config.Koneksi.getConnection();
         PreparedStatement ps = conn.prepareStatement(sql)) {

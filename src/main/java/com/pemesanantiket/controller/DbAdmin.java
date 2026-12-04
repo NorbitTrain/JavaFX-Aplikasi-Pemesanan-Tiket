@@ -620,9 +620,10 @@ public class DbAdmin {
     String selesai = dpLapSelesai.getValue().toString();
 
     List<Laporan> data = laporanDAO.getLaporanPenjualan(mulai, selesai);
-    double total = laporanDAO.getTotalPendapatan(mulai, selesai);
-
     tblLaporan.setItems(FXCollections.observableArrayList(data));
+
+    double total = data.stream().filter(l -> "Lunas".equals(l.getStatusPembayaran()))
+        .mapToDouble(Laporan::getTotalHarga).sum();
     lblTotalPendapatan.setText(FormatRupiah.format(total));
   }
 
