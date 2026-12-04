@@ -3,22 +3,21 @@
   -fx-blue-hover: #569be0;
   -fx-orange: #ff9800;
   -fx-orange-hover: #ffb74b;
-  -fx-light: #f5f5f5;
+  -fx-light: #ffff;
   -fx-gray: #cdcdcd;
-  -fx-font-family: "Bricolage Grotesque";
 }
 
 .main-container {
-  -fx-background-color: -fx-gray;
+  -fx-background-color: #f5f5f5;
 }
 
 .nav-bar {
   -fx-background-color: -fx-light;
   -fx-alignment: center_left;
   -fx-spacing: 15px;
-  -fx-padding: 10px 20px;
-  -fx-font-family: "Bricolage Grotesque";
-  -fx-padding: 10px 25px;
+  -fx-padding: 5px 25px;
+  -fx-pref-height: 80px;
+  -fx-min-height: 80px;
 }
 
 .label-logo {
@@ -31,6 +30,13 @@
   -fx-text-fill: black;
   -fx-font-size: 16px;
   -fx-padding: 5px 10px;
+}
+
+.nav-btn-aktif {
+  -fx-background-color: -fx-blue;
+  -fx-text-fill: -fx-light;
+  -fx-background-radius: 15px;
+  -fx-font-weight: bold;
 }
 
 .nav-btn:hover {
@@ -88,12 +94,10 @@
   -fx-text-fill: black;
 }
 
-.home-bg {
-  -fx-padding: 15px 30px 30px 30px;
-}
-
 .home {
-  -fx-spacing: 30px;
+  -fx-spacing: 20px;
+  -fx-padding: 15px 30px 30px 30px;
+  -fx-alignment: center;
 }
 
 .hero-section {
@@ -101,7 +105,7 @@
     center 80% 0%,
     radius 100%,
     #f1d2a3,
-    #82b7eb
+    -fx-blue
   );
   -fx-padding: 20px 30px 30px 40px;
   -fx-background-radius: 30px 80px;
@@ -142,26 +146,90 @@
 .label-event {
   -fx-font-size: 18px;
   -fx-font-weight: bold;
-  -fx-padding: 0px 0px 0px 40px;
+  -fx-padding: 0px 0px 0px 20px;
 }
 
-.konser-home {
+.lihat-selengkapnya-btn {
+  -fx-background-color: transparent;
+  -fx-text-fill: -fx-orange;
+  -fx-font-weight: bold;
+}
+
+.lihat-selengkapnya-btn:hover {
+  -fx-text-fill: -fx-orange-hover;
+  -fx-scale-x: 1.05;
+  -fx-scale-y: 1.05;
+}
+
+.label-bttm {
+  -fx-background-color: -fx-orange;
+  -fx-padding: 20px 30px 20px 30px;
+  -fx-background-radius: 15px 15px 50px 50px;
+  -fx-min-height: 100px;
+  -fx-max-width: 1300px;
+  -fx-alignment: center;
+  -fx-spacing: 60px;
+}
+
+.konten-lbbtm {
+  -fx-min-width: 320px;
+  -fx-max-width: 320px;
+  -fx-spacing: 20px;
+}
+
+.teks-judul {
+  -fx-font-size: 16px;
+  -fx-font-weight: bold;
+}
+
+.sub-teksjud {
+  -fx-font-size: 12px;
+  -fx-wrap-text: true;
+}
+
+.footer {
+  -fx-padding: 30px 0px 0px 0px;
+  -fx-alignment: center;
+  -fx-border-width: 1px 0px 0px 0px;
+  -fx-border-color: -fx-blue-hover;
+}
+
+.footer-logo {
+  -fx-spacing: 20px;
+  -fx-alignment: center;
+}
+
+.desc-app {
+  -fx-padding: 15px 0px 0px 0px;
+}
+
+.copy-right {
+  -fx-text-alignment: center;
+  -fx-padding: 15px 0px 0px 0px;
+}
+
+.logo-container {
+  -fx-alignment: center_left;
+  -fx-spacing: 10px;
+  -fx-cursor: hand;
+}
+
+.section-container {
+  -fx-spacing: 15px;
+}
+
+.section-header {
+  -fx-alignment: center_left;
+  -fx-padding: 0px 30px 0px 0px;
+}
+
+.konser-home-card {
   -fx-padding: 0px 30px 0px 30px;
+  -fx-hgap: 20px;
+  -fx-vgap: 20px;
 }
 
-.event-card {
-  -fx-pref-width: 220px;
-  -fx-pref-height: 230px;
-  -fx-max-width: 220px;
-  -fx-max-height: 230px;
-  -fx-border-color: transparent;
-  -fx-border-width: 0;
-  -fx-background-color: #f3f0e5;
-  -fx-effect: dropshadow(gaussian, #e0e0e0, 15, 0, -10, -10);
-  -fx-border-radius: 20px 0px;
-  -fx-background-radius: 20px 0px;
-}
-
-.foto-event {
-  -fx-pref-height: 120px;
+.tiket-list-container {
+  -fx-spacing: 15px;
+  -fx-padding: 0px 30px 0px 30px;
 }

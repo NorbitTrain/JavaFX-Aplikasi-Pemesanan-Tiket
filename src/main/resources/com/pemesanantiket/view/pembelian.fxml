@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import java.net.URL?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.pemesanantiket.controller.Pembelian" styleClass="main-container">
+  <stylesheets>
+    <URL value="@../css/pembelian.css"/>
+  </stylesheets>
+  
+  <top>
+    <HBox styleClass="nav-buy">
+    <Button fx:id="backBtn" styleClass="kembali-btn" text="← Kembali" onAction="#back"></Button>
+    <ImageView fitHeight="80" fitWidth="80" preserveRatio="true" styleClass="nav-logo">
+        <image>
+          <Image url="@../images/tools/Logo.png"/>
+        </image>
+      </ImageView>
+    </HBox>
+  </top>
+
+  <center>
+    <ScrollPane fitToWidth="true">
+      <VBox styleClass="center-con">
+        <HBox styleClass="top-center">
+          <HBox styleClass="box-progres">
+            <Label styleClass="lingkaran-posisi" text="1"></Label>
+            <Label styleClass="posisi-aktif" text="Pilih &amp; Konfirmasi"></Label>
+          </HBox>
+
+          <Region styleClass="garis-stepper" HBox.hgrow="ALWAYS" maxWidth="80"></Region>
+
+          <HBox styleClass="box-progres">
+            <Label styleClass="lingkaran" text="2"></Label>
+            <Label text="Pembayaran"></Label>
+          </HBox>
+        </HBox>
+        <HBox styleClass="page-pembelian">
+          <VBox styleClass="card-detail">
+
+            <ImageView fx:id="imgFoto" styleClass="foto-konser" preserveRatio="true"></ImageView>
+
+            <Label fx:id="lblNama" styleClass="nama-event" wrapText="true" minHeight="-Infinity" text="nama event"></Label>
+            <HBox styleClass="box">
+              <ImageView fitHeight="25" fitWidth="25" preserveRatio="true">
+                <image>
+                  <Image url="@../images/tools/schedule.png"/>
+                </image>
+              </ImageView>
+              <Label fx:id="lblTanggal" styleClass="text-card" text="tgl event"></Label>
+            </HBox>
+            <HBox styleClass="box">
+              <ImageView fitHeight="25" fitWidth="25" preserveRatio="true">
+                <image>
+                  <Image url="@../images/tools/placeholder.png"/>
+                </image>
+              </ImageView>
+              <Label fx:id="lblLokasi" styleClass="text-card" text="lokasi event"></Label>
+            </HBox>
+            <HBox styleClass="box">
+              <ImageView fitHeight="25" fitWidth="25" preserveRatio="true">
+                <image>
+                  <Image url="@../images/tools/clock.png"/>
+                </image>
+              </ImageView>
+              <Label fx:id="lblJam" styleClass="text-card" text="pukul opgate"></Label>
+            </HBox>
+          </VBox>
+
+          <VBox styleClass="card-pemesanan">
+            <Label styleClass="judul" text="Kategori &amp; Kuota"></Label>
+            <Label styleClass="piltiket" text="Pilih Tiket"></Label>
+            <Region prefHeight="12"></Region>
+
+            <VBox styleClass="box-tiket">
+              <Label styleClass="daftar-kat" text="Daftar Kategori Tiket"></Label>
+              <VBox fx:id="jenisTiket" styleClass="card-tiket"></VBox>
+            </VBox>
+            <Region prefHeight="12"></Region>
+
+            <Label styleClass="judul-box" text="Data Pemesan"></Label>
+            <HBox styleClass="box-konten">
+              <VBox styleClass="box-inner-dp" HBox.hgrow="ALWAYS">
+                <Label text="Nama Pemesan"></Label>
+                <Label fx:id="naPem" styleClass="isi-data" text="nama lengkap"></Label>
+              </VBox>
+              <VBox styleClass="box-inner-dp" HBox.hgrow="ALWAYS">
+                <Label text="Nomor Telepon"></Label>
+                <Label fx:id="noTelp" styleClass="isi-data" text="no telp"></Label>
+              </VBox>
+            </HBox>
+            <Region prefHeight="12"></Region>
+
+            <Label styleClass="judul-box" text="Pilih Metode Pembayaran" />
+              <HBox styleClass="box-konten-mb">
+                <ToggleButton fx:id="btnQris" styleClass="mb-btn">
+                  <graphic>
+                    <VBox alignment="CENTER" spacing="3.0">
+                      <Label styleClass="mb-title" text="QRIS" />
+                      <Label styleClass="mb-sub" text="Scan Instan • Bebas Admin" />
+                    </VBox>
+                  </graphic>
+                </ToggleButton>
+
+                <ToggleButton fx:id="btnVa" styleClass="mb-btn">
+                  <graphic>
+                    <VBox alignment="CENTER" spacing="6.0">
+                      <Label styleClass="mb-title" text="VIRTUAL ACCOUNT" />
+                      <ComboBox fx:id="cmbBank" promptText="Pilih Bank" styleClass="mb-cmb" />
+                    </VBox>
+                  </graphic>
+                </ToggleButton>
+
+                <ToggleButton fx:id="btnEw" styleClass="mb-btn">
+                  <graphic>
+                    <VBox alignment="CENTER" spacing="3.0">
+                      <Label styleClass="mb-title" text="E-WALLET" />
+                      <Label styleClass="mb-sub" text="GoPay • OVO • DANA" />
+                    </VBox>
+                  </graphic>
+                </ToggleButton>
+              </HBox>
+            <Region prefHeight="12"></Region>
+            
+            <Label styleClass="judul-box" text="Rincian Pembayaran"></Label>
+            <HBox styleClass="perincian">
+              <Label styleClass="total" text="Total"></Label>
+              <Region HBox.hgrow="ALWAYS"></Region>
+              <Label fx:id="lblTotalHarga" styleClass="tothar" text="Rp 0"></Label>
+            </HBox>
+            <Region prefHeight="12"></Region>
+            <Button fx:id="btnBeli" styleClass="beli-btn" text="Beli Tiket" onAction="#beliTiket">
+            </Button>
+          </VBox>
+        </HBox>
+      </VBox>
+    </ScrollPane>
+    
+  </center>
+</BorderPane>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import java.net.URL?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.pemesanantiket.controller.BayarController" styleClass="main-container">
+
+  <stylesheets>
+    <URL value="@../css/bayar.css"/>
+  </stylesheets>
+
+  <center>
+    <ScrollPane>
+      <VBox styleClass="konten">
+        <HBox styleClass="top-center">
+          <HBox styleClass="box-progres">
+            <Label styleClass="lingkaran-posisi" text="1"></Label>
+            <Label styleClass="posisi-aktif" text="Pilih &amp; Konfirmasi"></Label>
+          </HBox>
+
+          <Region styleClass="garis-stepper" HBox.hgrow="ALWAYS" maxWidth="80"></Region>
+
+          <HBox styleClass="box-progres">
+            <Label styleClass="lingkaran-posisi" text="2"></Label>
+            <Label styleClass="posisi-aktif" text="Pembayaran"></Label>
+          </HBox>
+        </HBox>
+
+        <HBox styleClass="page-pembayaran">
+            <VBox styleClass="card-bayar">
+              
+              <VBox styleClass="header-bayar">
+                <Label fx:id="lblMetode" styleClass="judul-metode" text="Metode Pembayaran"></Label>
+                <Label fx:id="lblEvent" styleClass="sub-event" text="Nama Event"></Label>
+              </VBox>
+              <HBox styleClass="box-total">
+                <VBox>
+                  <Label styleClass="label-total" text="Total Pembayaran"></Label>
+                  <Label fx:id="lblTotalBayar" styleClass="nilai-total" text="Rp 0"></Label>
+                </VBox>
+              </HBox>
+              <VBox styleClass="box-kode">
+                <Label fx:id="lblJudulKode" styleClass="judul-kode" text="Kode Pembayaran:"></Label>
+                
+                <ImageView fx:id="imgQris" fitWidth="190" fitHeight="190" preserveRatio="true" visible="false" managed="false">
+                  <image>
+                    <Image url="@../images/tools/qris.jpeg"/>
+                  </image>
+                </ImageView>
+
+                <Label fx:id="lblNomorTujuan" styleClass="nilai-kode" text="-"></Label>
+                <Label fx:id="lblKodeBayar" styleClass="nilai-kode" text="-"></Label>
+              </VBox>
+              <VBox styleClass="box-instruksi">
+                <Label styleClass="judul-instruksi" text="Instruksi Pembayaran:"></Label>
+                <Label fx:id="lblInstruksi" styleClass="isi-instruksi" text="Instruksi" wrapText="true"></Label>
+              </VBox>
+              <HBox styleClass="box-aksi">
+                <Button fx:id="btnBatal" styleClass="btn-batal" text="Kembali" onAction="#kembali"></Button>
+                <Button fx:id="btnKonfirmasi" styleClass="btn-konfirmasi" text="Konfirmasi Pembayaran" onAction="#konfirmasi"></Button>
+              </HBox>
+            </VBox>
+          </HBox>
+      </VBox>
+    </ScrollPane>
+  </center>
+</BorderPane>

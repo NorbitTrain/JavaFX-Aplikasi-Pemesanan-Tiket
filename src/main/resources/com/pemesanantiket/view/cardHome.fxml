@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import java.net.URL?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" 
+      fx:controller="com.pemesanantiket.controller.CardHomeController" 
+      styleClass="event-card">
+  <stylesheets>
+    <URL value="@../css/cardHome.css"/>
+  </stylesheets>
+  <ImageView fx:id="imgFoto" styleClass="foto-konser" preserveRatio="true"></ImageView>
+
+  <VBox styleClass="label-card">
+    <Label fx:id="lblNama" styleClass="nama-event" wrapText="true" minHeight="-Infinity" text="nama event"></Label>
+    <HBox styleClass="box">
+      <ImageView fitHeight="14" fitWidth="14" preserveRatio="true">
+        <image>
+          <Image url="@../images/tools/schedule.png"/>
+        </image>
+      </ImageView>
+      <Label fx:id="lblTanggal" styleClass="text-card" text="tgl event"></Label>
+    </HBox>
+    <HBox styleClass="box">
+      <ImageView fitHeight="14" fitWidth="14" preserveRatio="true">
+        <image>
+          <Image url="@../images/tools/placeholder.png"/>
+        </image>
+      </ImageView>
+      <Label fx:id="lblLokasi" styleClass="text-card" text="lokasi event"></Label>
+    </HBox>
+
+    <VBox styleClass="box-harga">
+      <Label styleClass="desc-harga" text="Mulai Dari"></Label>
+      <Label fx:id="lblHarga" styleClass="text-harga" text="harga"></Label>
+    </VBox>
+
+    <Region VBox.vgrow="ALWAYS"></Region>
+
+    <Button fx:id="btnBeli" styleClass="beli-btn" text="Beli Tiket" onAction="#beliHandle">
+      <graphic>
+        <ImageView fx:id="cartIcon" fitHeight="14" fitWidth="14" preserveRatio="true">
+          <image>
+            <Image url="@../images/tools/cart.png"/>
+          </image>
+        </ImageView>
+      </graphic>
+    </Button>
+  </VBox>
+</VBox>

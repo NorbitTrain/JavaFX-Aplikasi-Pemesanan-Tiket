@@ -1,7 +1,10 @@
 package com.pemesanantiket.controller;
 
 import com.pemesanantiket.Utils.Popup;
+import com.pemesanantiket.Utils.UserSession;
+import com.pemesanantiket.dao.PelangganDAO;
 import com.pemesanantiket.dao.UserDAO;
+import com.pemesanantiket.model.Pelanggan;
 import com.pemesanantiket.model.Users;
 
 import java.io.IOException;
@@ -14,9 +17,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.util.Duration;
 import javafx.stage.Stage;
+import javafx.scene.input.KeyCode;
 
 public class AuthController {
-  // --- Komponen Register ---
   @FXML
   private VBox registerPane;
   @FXML
@@ -33,8 +36,6 @@ public class AuthController {
   private TextArea regAlamatField;
   @FXML
   private Button regButton;
-
-  // --- Komponen Login ---
   @FXML
   private VBox loginPane;
   @FXML
@@ -45,8 +46,6 @@ public class AuthController {
   private PasswordField loginPasswordField;
   @FXML
   private Button loginButton;
-
-  // --- Komponen Cover ---
   @FXML
   private VBox coverPane;
   @FXML
@@ -67,12 +66,31 @@ public class AuthController {
     });
 
     regNoTelpField.setTextFormatter(telp);
+
+    regUsernameField.setOnAction(e -> regPasswordField.requestFocus());
+    regPasswordField.setOnAction(e -> regNamaField.requestFocus());
+    regNamaField.setOnAction(e -> regNoTelpField.requestFocus());
+    regNoTelpField.setOnAction(e -> regAlamatField.requestFocus());
+    regAlamatField.setOnKeyPressed(e -> {
+      if (e.getCode() == KeyCode.ENTER && e.isControlDown()) {
+        regButton.fire();
+      }
+    });
+
+    loginUsernameField.setOnAction(e -> loginPasswordField.requestFocus());
+    loginPasswordField.setOnAction(e -> loginButton.fire());
   }
 
   private boolean isRegisterVisible = true;
 
   @FXML
   private void regHandle() {
+    String username = regUsernameField.getText().trim();
+    String password = regPasswordField.getText().trim();
+    String nama = regNamaField.getText().trim();
+    String noTelp = regNoTelpField.getText().trim();
+    String alamat = regAlamatField.getText().trim();
+
     TranslateTransition transitionCover = new TranslateTransition();
     transitionCover.setNode(coverPane);
     transitionCover.setDuration(Duration.seconds(0.5));
@@ -85,7 +103,12 @@ public class AuthController {
         || regNamaField.getText().trim().isEmpty() || regNoTelpField.getText().trim().isEmpty()
         || regAlamatField.getText().trim().isEmpty()) {
       Popup.showWarning("Peringatan", "Username atau Password tidak boleh kosong!");
-    } else {
+    } 
+
+    UserDAO user = new UserDAO();
+    boolean sukses = user.register(username, password, nama, noTelp, alamat);
+    
+    if (sukses) {
       transitionCover.setToX(-300);
       tSButton.setToX(80);
       coverLabel.setText("Selamat Datang!");
@@ -101,6 +124,8 @@ public class AuthController {
 
       transitionCover.play();
       tSButton.play();
+    } else {
+
     }
   }
 
@@ -135,12 +160,11 @@ public class AuthController {
     tSButton.play();
   }
 
-  @FXML // Jangan lupa tambahkan anotasi @FXML
+  @FXML
   public void logHandle() {
     String username = loginUsernameField.getText();
     String pw = loginPasswordField.getText();
 
-    // 1. Cek jika kosong, tampilkan warning DAN RETURN (berhenti)
     if (username.isEmpty() || pw.isEmpty()) {
       Popup.showWarning("Peringatan", "Username atau Password tidak boleh kosong!");
       return;
@@ -152,7 +176,16 @@ public class AuthController {
     if (user != null) {
       try {
         if (user.isAdmin()) {
-          Popup.showInfo("Information", "Dashboard Admin Sedang Dalam Pengembangan");
+          Stage stage = (Stage) loginUsernameField.getScene().getWindow();
+
+          FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/pemesanantiket/view/dbAdmin.fxml"));
+          Parent p = loader.load();
+
+          Scene scene = new Scene(p);
+          stage.setScene(scene);
+          stage.setTitle("Dashboard Admin");
+          stage.setMaximized(false);
+          stage.setMaximized(true);
         } else {
           Stage stage = (Stage) loginUsernameField.getScene().getWindow();
 
@@ -160,16 +193,25 @@ public class AuthController {
           Parent p = loader.load();
 
           DbPelanggan dbCtrl = loader.getController();
-          dbCtrl.setUSer(user);
+
+          PelangganDAO plDAO = new PelangganDAO();
+          Pelanggan pl = plDAO.getPelangganById(user.getIdUser());
+
+          dbCtrl.setUser(user);
+          dbCtrl.setName(pl);
+
+          UserSession.getSession().setCurrUser(user);
+          UserSession.getSession().setCurrPelanggan(pl);
 
           Scene scene = new Scene(p);
           stage.setScene(scene);
           stage.setTitle("Dashboard Pelanggan");
-          stage.centerOnScreen();
+          stage.setMaximized(false);
+          stage.setMaximized(true);
         }
       } catch (IOException e) {
         e.printStackTrace();
-        Popup.showError("Error", "Gagal membuka halaman pelanggan.");
+        Popup.showError("Error", "Gagal membuka halaman.");
       }
     } else {
       Popup.showError("Login Gagal", "Username atau Password salah!");

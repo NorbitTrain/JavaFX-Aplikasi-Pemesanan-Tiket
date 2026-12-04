@@ -5,12 +5,14 @@ public class JenisTiket {
   private String namaJenis;
   private String fasilitas;
   private double faktorHarga;
+  private int kuota;
 
-  public JenisTiket(int idTiket, String namaJenis, String fasilitas, double faktorHarga) {
+  public JenisTiket(int idTiket, String namaJenis, String fasilitas, double faktorHarga, int kuota) {
     this.idTiket = idTiket;
     this.namaJenis = namaJenis;
     this.fasilitas = fasilitas;
     this.faktorHarga = faktorHarga;
+    this.kuota = kuota;
   }
 
   public int getIdTiket() {
@@ -27,5 +29,9 @@ public class JenisTiket {
 
   public double getFaktorHarga() {
     return faktorHarga;
+  }
+
+  public int getKuota() {
+    return kuota;
   }
 }

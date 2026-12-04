@@ -12,23 +12,25 @@
   </stylesheets>
   <top>
     <HBox styleClass="nav-bar">
-      <ImageView fitHeight="35" fitWidth="35" preserveRatio="true" styleClass="nav-logo">
-        <image>
-          <Image url="@../images/Logo.png"/>
-        </image>
-      </ImageView>
-      <Label styleClass="label-logo" text="BeliTiketYuks"></Label>
-
+      <HBox styleClass="logo-container" onMouseClicked="#showHome">
+        <ImageView fitHeight="30" fitWidth="30" preserveRatio="true" styleClass="nav-logo">
+          <image>
+            <Image url="@../images/tools/Logo.png"/>
+          </image>
+        </ImageView>
+        <Label styleClass="label-logo" text="BeliTiketYuks"></Label>
+      </HBox>
+      
       <Region HBox.hgrow="ALWAYS"></Region>
 
-      <Button styleClass="nav-btn" text="Jelajah Event"></Button>
-      <Button styleClass="nav-btn" text="Tiket Saya" />
+      <Button fx:id="btnNavJelajah" styleClass="nav-btn" text="Jelajah Event" onAction="#jelajahEvent"></Button>
+      <Button fx:id="btnNavTiket" styleClass="nav-btn" text="Tiket Saya" onAction="#tiketSaya"></Button>
 
       <StackPane styleClass="srch-bar">
-        <TextField styleClass="srch-nav" promptText="Cari Konser Favorit Mu!"></TextField>
+        <TextField fx:id="searchField" styleClass="srch-nav" promptText="Cari Konser Favorit Mu!"></TextField>
           <ImageView fitHeight="18" fitWidth="18" preserveRatio="true" styleClass="logo-srch" StackPane.alignment="CENTER_LEFT">
             <image>
-              <Image url="@../images/search.png"/>
+              <Image url="@../images/tools/search.png"/>
             </image>
           </ImageView>
       </StackPane>
@@ -38,27 +40,27 @@
       <HBox styleClass="prof-card">
         <ImageView fitHeight="25" fitWidth="25" preserveRatio="true" styleClass="nav-prof">
             <image>
-              <Image url="@../images/profile.png"/>
+              <Image url="@../images/tools/profile.png"/>
             </image>
           </ImageView>
           <Label fx:id="usnameNav" styleClass="usname-nav" text="Nama User"></Label>
-        <Button styleClass="navout-btn" text="Logout"></Button>
+        <Button fx:id="logoutBtn" styleClass="navout-btn" text="Logout" onAction="#logoutHandle"></Button>
       </HBox>
     </HBox>
   </top>
 
   <center>
-    <ScrollPane fitToWidth="true" styleClass="home-bg">
+    <ScrollPane fx:id="mainScrollPane" fitToWidth="true" styleClass="home-bg">
       <content>
         <VBox styleClass="home">
-          <VBox styleClass="hero-section" alignment="TOP_LEFT">
+          <VBox fx:id="heroSection" styleClass="hero-section" alignment="TOP_LEFT">
             <HBox styleClass="prom-label">
-              <ImageView fitHeight="16" fitWidth="16" preserveRatio="true" styleClass="nav-prof">
+              <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
                 <image>
-                  <Image url="@../images/ticketLogo.png"/>
+                  <Image url="@../images/tools/ticketLogo.png"/>
                 </image>
               </ImageView>
-              <Label styleClass="top-label" text="Platform Tiket Terpercaya Se-Dunia"></Label>
+              <Label styleClass="top-label" alignment="CENTER" text="Platform Tiket Terpercaya Se-Dunia"></Label>
             </HBox>
 
             <Label fx:id="helloLabel" styleClass="hello-label" text="Hallo User"></Label>
@@ -66,17 +68,80 @@
             <Label styleClass="subBig-label" text="Dapatkan tiket konser-konser terbaik di kotamu dengan mudah dan cepat hanya di BeliTiketYuks"></Label>
           </VBox>
 
-          <Label styleClass="label-event" text="Konser Populer Minggu Ini"></Label>
+          <VBox fx:id="eventSection" styleClass="section-container">
+            <HBox styleClass="section-header">
+              <Label fx:id="lblJudulSection" styleClass="label-event" text="Konser Populer Minggu Ini"></Label>
+              <Region HBox.hgrow="ALWAYS"></Region>
+              <Button fx:id="btnSelengkapnya" styleClass="lihat-selengkapnya-btn" text="Lihat Selengkapnya →" onAction="#jelajahEvent"></Button>
+            </HBox>
 
-          <HBox styleClass="konser-home">
-            <VBox styleClass="event-card">
-              <Region styleClass="foto-event" prefHeight="120"></Region>
-              <Label styleClass="nama-event" text="nama event"></Label>
-              <Label styleClass="tgl-event" text="tgl event"></Label>
-              <Label styleClass="harga-dasar" text="harga dasar event"></Label>
-              <Button styleClass="beli-btn" text=""></Button>
-            </VBox>
+            <FlowPane fx:id="cardContainer" styleClass="konser-home-card"></FlowPane>
+          </VBox>
+          
+          <VBox fx:id="tiketSayaSection" styleClass="section-container" visible="false" managed="false">
+            <Label styleClass="label-event" text="Tiket Konser Saya"></Label>
+            <VBox fx:id="tiketContainer" styleClass="tiket-list-container"></VBox>
+          </VBox>
+
+          <Region prefHeight="30"></Region>
+
+          <HBox styleClass="label-bttm" >
+            <HBox styleClass="konten-lbbtm">
+              <ImageView fitHeight="50" fitWidth="50" preserveRatio="true">
+                <image>
+                  <Image url="@../images/tools/quality.png"/>
+                </image>
+              </ImageView>
+
+              <VBox styleClass="label-bttop">
+                <Label styleClass="teks-judul" text="100% Tiket Resmi"></Label>
+                <Label styleClass="sub-teksjud" text="Kemitraan langsung dengan promotor menjamin keaslian tiket anda tanpa calo."></Label>
+              </VBox>
+            </HBox>
+
+            <HBox styleClass="konten-lbbtm">
+              <ImageView fitHeight="50" fitWidth="50" preserveRatio="true">
+                <image>
+                  <Image url="@../images/tools/payment-method.png"/>
+                </image>
+              </ImageView>
+
+              <VBox styleClass="label-bttop">
+                <Label styleClass="teks-judul" text="Metode Bayar Lengkap"></Label>
+                <Label styleClass="sub-teksjud" text="Dukungan QRIS, Virtual Account semua bank, serta E-Wallet."></Label>
+              </VBox>
+            </HBox>
+          
+            <HBox styleClass="konten-lbbtm">
+              <ImageView fitHeight="50" fitWidth="50" preserveRatio="true">
+                <image>
+                  <Image url="@../images/tools/customer-care.png"/>
+                </image>
+              </ImageView>
+
+              <VBox styleClass="label-bttop">
+                <Label styleClass="teks-judul" text="Bantuan Pelanggan 24/7"></Label>
+                <Label styleClass="sub-teksjud" text="Email : info@belitiketyuks.com"></Label>
+                <Label styleClass="sub-teksjud" text="Instagram : @belitiketyuks"></Label>
+              </VBox>
+            </HBox>
           </HBox>
+
+          <Region prefHeight="50"></Region>
+
+            <VBox styleClass="footer">
+              <HBox styleClass="footer-logo">
+                <ImageView fitHeight="60" fitWidth="60" preserveRatio="true" styleClass="foot-logo">
+                  <image> 
+                    <Image url="@../images/tools/Logo.png"/>
+                  </image>
+                </ImageView>
+                <Label styleClass="label-logo" text="BeliTiketYuks"></Label>
+              </HBox>
+              
+              <Label styleClass="desc-app" text="Platform pemesanan tiket resmi untuk konser di seluruh Indonesia"></Label>
+              <Label styleClass="copy-right" text="© 2026 BeliTiketYuks. All Rights Reserved."></Label>
+            </VBox>
         </VBox>
       </content>
     </ScrollPane>

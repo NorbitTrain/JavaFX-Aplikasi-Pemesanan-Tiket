@@ -1,0 +1,179 @@
+.root {
+  -fx-blue: #1976d2;
+  -fx-blue-hover: #569be0;
+  -fx-orange: #ff9800;
+  -fx-orange-hover: #ffb74b;
+  -fx-light: #ffff;
+  -fx-gray: #cdcdcd;
+  -fx-blue-bg: #d4e3ff;
+  -fx-orange-polos: #fdab63;
+}
+
+.main-container {
+  -fx-background-color: #f5f5f5;
+}
+
+.konten {
+  -fx-spacing: 20px
+}
+
+.top-center {
+  -fx-spacing: 10px;
+  -fx-alignment: center;
+  -fx-padding: 10px 0px 0px 0px;
+}
+
+.garis-stepper {
+  -fx-background-color: #b1e9ff;
+  -fx-pref-height: 2px;
+  -fx-max-height: 2px;
+}
+
+.box-progres {
+  -fx-spacing: 5px;
+  -fx-alignment: center;
+}
+
+.lingkaran-posisi {
+  -fx-background-color: -fx-blue;
+  -fx-background-radius: 50%;
+  -fx-min-height: 35px;
+  -fx-min-width: 35px;
+  -fx-alignment: center;
+  -fx-text-fill: -fx-light;
+}
+
+.lingkaran {
+  -fx-background-color: #8acdf1;
+  -fx-background-radius: 50%;
+  -fx-min-height: 35px;
+  -fx-min-width: 35px;
+  -fx-alignment: center;
+}
+
+.box-progres {
+  -fx-alignment: center;
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+}
+
+.posisi-aktif {
+  -fx-text-fill: -fx-blue;
+}
+
+.page-pembayaran {
+  -fx-alignment: CENTER;
+}
+
+.card-bayar {
+  -fx-background-color: white;
+  -fx-pref-width: 540px;
+  -fx-padding: 28px;
+  -fx-spacing: 18px;
+  -fx-background-radius: 16px;
+  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.08), 10, 0, 0, 4);
+}
+
+.header-bayar {
+  -fx-spacing: 4px;
+}
+
+.judul-metode {
+  -fx-font-size: 22px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1e293b;
+}
+
+.sub-event {
+  -fx-font-size: 14px;
+  -fx-text-fill: #64748b;
+}
+
+.box-total {
+  -fx-alignment: CENTER_LEFT;
+  -fx-background-color: #eff6ff;
+  -fx-padding: 16px;
+  -fx-background-radius: 12px;
+}
+
+.label-total {
+  -fx-font-size: 13px;
+  -fx-text-fill: #475569;
+}
+
+.nilai-total {
+  -fx-font-size: 24px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1d4ed8;
+}
+
+.box-kode {
+  -fx-alignment: CENTER;
+  -fx-spacing: 10px;
+  -fx-background-color: #fefce8;
+  -fx-border-color: #fde047;
+  -fx-border-radius: 12px;
+  -fx-background-radius: 12px;
+  -fx-padding: 20px;
+}
+
+.judul-kode {
+  -fx-font-size: 13px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #854d0e;
+}
+
+.nilai-kode {
+  -fx-font-size: 20px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #0f172a;
+}
+
+.box-instruksi {
+  -fx-spacing: 6px;
+}
+
+.judul-instruksi {
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1e293b;
+}
+
+.isi-instruksi {
+  -fx-font-size: 13px;
+  -fx-text-fill: #475569;
+  -fx-line-spacing: 4px;
+}
+
+.box-btn {
+  -fx-alignment: CENTER_RIGHT;
+  -fx-spacing: 12px;
+  -fx-padding: 10px 0 0 0;
+}
+
+.btn-batal {
+  -fx-background-color: #e2e8f0;
+  -fx-text-fill: #334155;
+  -fx-font-weight: bold;
+  -fx-padding: 10px 20px;
+  -fx-background-radius: 8px;
+  -fx-cursor: hand;
+}
+
+.btn-batal:hover {
+  -fx-background-color: #cbd5e1;
+}
+
+.btn-konfirmasi {
+  -fx-background-color: #f97316;
+  -fx-text-fill: white;
+  -fx-font-weight: bold;
+  -fx-padding: 10px 24px;
+  -fx-background-radius: 8px;
+  -fx-cursor: hand;
+}
+
+.btn-konfirmasi:hover {
+  -fx-background-color: #ea580c;
+}
+

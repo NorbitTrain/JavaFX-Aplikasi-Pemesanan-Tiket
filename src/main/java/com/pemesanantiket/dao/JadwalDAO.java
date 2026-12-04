@@ -21,13 +21,13 @@ public class JadwalDAO {
       try (ResultSet rs = ps.executeQuery()) {
         while (rs.next()) {
           Jadwal jadwal = new Jadwal(
-            rs.getInt("id_jadwal"), 
-            rs.getString("nama_event"), 
-            rs.getString("lokasi_event"),
-            rs.getString("tanggal"), 
-            rs.getString("jam"), 
-            rs.getInt("kapasitas"), 
-            rs.getDouble("harga_dasar"));
+              rs.getInt("id_jadwal"),
+              rs.getString("nama_event"),
+              rs.getString("lokasi_event"),
+              rs.getString("tanggal"),
+              rs.getString("jam"),
+              rs.getDouble("harga_dasar"),
+              rs.getString("foto"));
           listJadwal.add(jadwal);
         }
       }
@@ -38,7 +38,7 @@ public class JadwalDAO {
   }
 
   public void insertJadwal(Jadwal jadwal) {
-    String sql = "INSERT INTO jadwal (nama_event, lokasi_event, tanggal, jam, kapasitas, harga_dasar) VALUES (?, ?, ?, ?, ?, ?)";
+    String sql = "INSERT INTO jadwal (nama_event, lokasi_event, tanggal, jam, kapasitas, harga_dasar, foto) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
     try (Connection conn = Koneksi.getConnection();
         PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -46,8 +46,8 @@ public class JadwalDAO {
       ps.setString(2, jadwal.getLokasiEvent());
       ps.setString(3, jadwal.getTanggal());
       ps.setString(4, jadwal.getJam());
-      ps.setInt(5, jadwal.getKapasitas());
       ps.setDouble(6, jadwal.getHargaDasar());
+      ps.setString(7, jadwal.getFoto());
 
       ps.executeUpdate();
     } catch (Exception e) {
@@ -56,7 +56,7 @@ public class JadwalDAO {
   }
 
   public void updateJadwal(Jadwal jadwal) {
-    String sql = "UPDATE jadwal SET nama_event = ?, lokasi_event = ?, tanggal = ?, jam = ?, kapasitas = ?, harga_dasar = ? WHERE id_jadwal = ?";
+    String sql = "UPDATE jadwal SET nama_event = ?, lokasi_event = ?, tanggal = ?, jam = ?, kapasitas = ?, harga_dasar = ?, foto = ? WHERE id_jadwal = ?";
 
     try (Connection conn = Koneksi.getConnection();
         PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -64,9 +64,9 @@ public class JadwalDAO {
       ps.setString(2, jadwal.getLokasiEvent());
       ps.setString(3, jadwal.getTanggal());
       ps.setString(4, jadwal.getJam());
-      ps.setInt(5, jadwal.getKapasitas());
       ps.setDouble(6, jadwal.getHargaDasar());
-      ps.setInt(7, jadwal.getIdJadwal());
+      ps.setString(7, jadwal.getFoto());
+      ps.setInt(8, jadwal.getIdJadwal());
 
       ps.executeUpdate();
     } catch (Exception e) {
@@ -74,15 +74,37 @@ public class JadwalDAO {
     }
   }
 
-  public void deleteJadwal(int idJadwal) {
-    String sql = "DELETE FROM jadwal WHERE id_jadwal = ?";
+  public boolean deleteJadwal(int idJadwal) {
+    String sqlCek = "SELECT COUNT(*) FROM detail_pemesanan WHERE id_jadwal = ?";
+    String sqlHapusAnak = "DELETE FROM jadwal_tiket WHERE id_jadwal = ?";
+    String sqlHapusInduk = "DELETE FROM jadwal WHERE id_jadwal = ?";
 
     try (Connection conn = Koneksi.getConnection();
-        PreparedStatement ps = conn.prepareStatement(sql)) {
-      ps.setInt(1, idJadwal);
-      ps.executeUpdate();
+        PreparedStatement psCek = conn.prepareStatement(sqlCek);
+        PreparedStatement psAnak = conn.prepareStatement(sqlHapusAnak);
+        PreparedStatement psInduk = conn.prepareStatement(sqlHapusInduk)) {
+
+      psCek.setInt(1, idJadwal);
+      try (ResultSet rs = psCek.executeQuery()) {
+        if (rs.next() && rs.getInt(1) > 0) {
+          return false;
+        }
+      }
+
+      conn.setAutoCommit(false);
+
+      psAnak.setInt(1, idJadwal);
+      psAnak.executeUpdate();
+
+      psInduk.setInt(1, idJadwal);
+      int affected = psInduk.executeUpdate();
+
+      conn.commit();
+      return affected > 0;
+
     } catch (Exception e) {
-      System.out.println("Error DAO Delete Jadwal: " + e.getMessage());
+      e.printStackTrace();
+      return false;
     }
   }
 
@@ -99,8 +121,14 @@ public class JadwalDAO {
       ResultSet rs = ps.executeQuery();
 
       while (rs.next()) {
-        Jadwal jadwal = new Jadwal(rs.getInt("id_jadwal"), rs.getString("nama_event"), rs.getString("lokasi_event"),
-            rs.getString("tanggal"), rs.getString("jam"), rs.getInt("kapasitas"), rs.getDouble("harga_dasar"));
+        Jadwal jadwal = new Jadwal(
+            rs.getInt("id_jadwal"),
+            rs.getString("nama_event"),
+            rs.getString("lokasi_event"),
+            rs.getString("tanggal"),
+            rs.getString("jam"),
+            rs.getDouble("harga_dasar"),
+            rs.getString("foto"));
         listJadwal.add(jadwal);
       }
     } catch (Exception e) {

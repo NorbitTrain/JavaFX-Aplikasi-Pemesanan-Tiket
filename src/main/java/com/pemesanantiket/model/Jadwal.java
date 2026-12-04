@@ -6,44 +6,45 @@ public class Jadwal {
   private String lokasiEvent;
   private String tanggal;
   private String jam;
-  private int kapasitas;
   private double hargaDasar;
+  private String foto;
 
-  public Jadwal(int idJadwal, String namaEvent, String lokasiEvent, String tanggal, String jam, int kapasitas, double hargaDasar){
+  public Jadwal(int idJadwal, String namaEvent, String lokasiEvent, String tanggal, String jam, double hargaDasar,
+      String foto) {
     this.idJadwal = idJadwal;
     this.namaEvent = namaEvent;
     this.lokasiEvent = lokasiEvent;
     this.tanggal = tanggal;
     this.jam = jam;
-    this.kapasitas = kapasitas;
     this.hargaDasar = hargaDasar;
+    this.foto = foto;
   }
 
-  public int getIdJadwal(){
+  public int getIdJadwal() {
     return idJadwal;
   }
 
-  public String getNamaEvent(){
+  public String getNamaEvent() {
     return namaEvent;
   }
 
-  public String getLokasiEvent(){
+  public String getLokasiEvent() {
     return lokasiEvent;
   }
 
-  public String getTanggal(){
+  public String getTanggal() {
     return tanggal;
   }
 
-  public String getJam(){
+  public String getJam() {
     return jam;
   }
 
-  public int getKapasitas(){
-    return kapasitas;
+  public double getHargaDasar() {
+    return hargaDasar;
   }
 
-  public double getHargaDasar(){
-    return hargaDasar;
+  public String getFoto() {
+    return foto;
   }
 }

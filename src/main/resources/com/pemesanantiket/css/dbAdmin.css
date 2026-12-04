@@ -1,0 +1,257 @@
+.root {
+  -fx-blue: #1976d2;
+  -fx-blue-dark: #115293;
+  -fx-blue-hover: #569be0;
+  -fx-orange: #ff9800;
+  -fx-orange-hover: #ffb74b;
+  -fx-light: #ffffff;
+  -fx-gray: #cdcdcd;
+  -fx-blue-bg: #d4e3ff;
+  -fx-danger: #dc2626;
+  -fx-danger-hover: #ef4444;
+}
+
+.main-container {
+  -fx-background-color: #f5f5f5;
+}
+
+/* SIDEBAR */
+.sidebar {
+  -fx-background-color: -fx-blue;
+  -fx-pref-width: 240px;
+  -fx-padding: 24px 16px;
+  -fx-spacing: 24px;
+}
+
+.brand-box {
+  -fx-spacing: 4px;
+  -fx-padding: 0 8px 16px 8px;
+  -fx-border-color: rgba(255, 255, 255, 0.25);
+  -fx-border-width: 0 0 1px 0;
+}
+
+.brand-title {
+  -fx-font-size: 20px;
+  -fx-font-weight: bold;
+  -fx-text-fill: -fx-light;
+}
+
+.brand-sub {
+  -fx-font-size: 12px;
+  -fx-text-fill: -fx-blue-bg;
+}
+
+.menu-list {
+  -fx-spacing: 10px;
+}
+
+.menu-btn {
+  -fx-background-color: transparent;
+  -fx-text-fill: -fx-light;
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+  -fx-alignment: CENTER_LEFT;
+  -fx-padding: 12px 16px;
+  -fx-max-width: Infinity;
+  -fx-background-radius: 10px;
+  -fx-cursor: hand;
+}
+
+.menu-btn:hover {
+  -fx-background-color: -fx-blue-hover;
+}
+
+.menu-aktif {
+  -fx-background-color: -fx-orange;
+  -fx-text-fill: -fx-light;
+}
+
+.menu-aktif:hover {
+  -fx-background-color: -fx-orange-hover;
+}
+
+.sidebar-footer {
+  -fx-spacing: 10px;
+  -fx-padding: 16px 8px 0 8px;
+  -fx-border-color: rgba(255, 255, 255, 0.25);
+  -fx-border-width: 1px 0 0 0;
+}
+
+.admin-name {
+  -fx-font-size: 13px;
+  -fx-font-weight: bold;
+  -fx-text-fill: -fx-blue-bg;
+}
+
+.btn-logout {
+  -fx-background-color: -fx-danger;
+  -fx-text-fill: -fx-light;
+  -fx-font-weight: bold;
+  -fx-padding: 10px;
+  -fx-max-width: Infinity;
+  -fx-background-radius: 8px;
+  -fx-cursor: hand;
+}
+
+.btn-logout:hover {
+  -fx-background-color: -fx-danger-hover;
+}
+
+/* KONTEN UTAMA */
+.content-wrapper {
+  -fx-padding: 24px;
+}
+
+.page-section {
+  -fx-spacing: 18px;
+}
+
+.page-header {
+  -fx-alignment: CENTER_LEFT;
+  -fx-spacing: 16px;
+}
+
+.page-title {
+  -fx-font-size: 22px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #1e293b;
+}
+
+.search-input {
+  -fx-pref-width: 280px;
+  -fx-padding: 9px 14px;
+  -fx-background-color: -fx-light;
+  -fx-border-color: -fx-gray;
+  -fx-border-radius: 8px;
+  -fx-background-radius: 8px;
+  -fx-font-size: 13px;
+}
+
+.split-body {
+  -fx-spacing: 18px;
+}
+
+/* FORM & TABEL CARD */
+.form-scroll {
+  -fx-background-color: transparent;
+  -fx-pref-width: 320px;
+  -fx-min-width: 320px;
+}
+
+.form-card {
+  -fx-background-color: -fx-light;
+  -fx-pref-width: 300px;
+  -fx-min-width: 300px;
+  -fx-padding: 20px;
+  -fx-spacing: 8px;
+  -fx-background-radius: 14px;
+  -fx-border-color: -fx-gray;
+  -fx-border-radius: 14px;
+}
+
+.table-card {
+  -fx-background-color: -fx-light;
+  -fx-padding: 14px;
+  -fx-background-radius: 14px;
+  -fx-border-color: -fx-gray;
+  -fx-border-radius: 14px;
+}
+
+.card-title {
+  -fx-font-size: 16px;
+  -fx-font-weight: bold;
+  -fx-text-fill: -fx-blue;
+  -fx-padding: 0 0 6px 0;
+}
+
+.field-label {
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #475569;
+}
+
+.form-input, .form-textarea, .form-datepicker {
+  -fx-background-color: #f8fafc;
+  -fx-border-color: -fx-gray;
+  -fx-border-radius: 8px;
+  -fx-background-radius: 8px;
+  -fx-font-size: 13px;
+}
+
+.form-actions {
+  -fx-spacing: 8px;
+  -fx-padding: 6px 0 0 0;
+}
+
+/* TOMBOL AKSI */
+.btn-primary, .btn-warning, .btn-danger, .btn-secondary {
+  -fx-font-weight: bold;
+  -fx-font-size: 13px;
+  -fx-padding: 9px 14px;
+  -fx-background-radius: 8px;
+  -fx-cursor: hand;
+  -fx-max-width: Infinity;
+}
+
+.btn-primary {
+  -fx-background-color: -fx-blue;
+  -fx-text-fill: -fx-light;
+}
+.btn-primary:hover { -fx-background-color: -fx-blue-hover; }
+
+.btn-warning {
+  -fx-background-color: -fx-orange;
+  -fx-text-fill: -fx-light;
+}
+.btn-warning:hover { -fx-background-color: -fx-orange-hover; }
+
+.btn-danger {
+  -fx-background-color: -fx-danger;
+  -fx-text-fill: -fx-light;
+}
+.btn-danger:hover { -fx-background-color: -fx-danger-hover; }
+
+.btn-secondary {
+  -fx-background-color: -fx-gray;
+  -fx-text-fill: #1e293b;
+}
+.btn-secondary:hover { -fx-background-color: #b5b5b5; }
+
+/* FILTER & RINGKASAN LAPORAN */
+.filter-bar {
+  -fx-background-color: -fx-light;
+  -fx-padding: 16px 20px;
+  -fx-spacing: 16px;
+  -fx-alignment: CENTER_LEFT;
+  -fx-background-radius: 14px;
+  -fx-border-color: -fx-gray;
+  -fx-border-radius: 14px;
+}
+
+.filter-group {
+  -fx-spacing: 6px;
+}
+
+.filter-btn-box {
+  -fx-alignment: BOTTOM_LEFT;
+  -fx-padding: 18px 0 0 0;
+}
+
+.summary-card {
+  -fx-background-color: -fx-blue-bg;
+  -fx-padding: 12px 20px;
+  -fx-background-radius: 10px;
+  -fx-spacing: 4px;
+}
+
+.summary-label {
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #334155;
+}
+
+.summary-value {
+  -fx-font-size: 20px;
+  -fx-font-weight: bold;
+  -fx-text-fill: -fx-blue;
+}

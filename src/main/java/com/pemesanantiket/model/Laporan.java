@@ -8,9 +8,10 @@ public class Laporan {
   private String namaTiket;
   private int jumlah;
   private double totalHarga;
+  private String status;
   private String metodePembayaran;
 
-  public Laporan(int idPemesanan, String tanggalPemesanan, String namaPelanggan, String namaJadwal, String namaTiket, int jumlah, double totalHarga, String metodePembayaran) {
+  public Laporan(int idPemesanan, String tanggalPemesanan, String namaPelanggan, String namaJadwal, String namaTiket, int jumlah, double totalHarga,String status, String metodePembayaran) {
     this.idPemesanan = idPemesanan;
     this.tanggalPemesanan = tanggalPemesanan;
     this.namaPelanggan = namaPelanggan;
@@ -18,6 +19,7 @@ public class Laporan {
     this.namaTiket = namaTiket;
     this.jumlah = jumlah;
     this.totalHarga = totalHarga;
+    this.status = status;
     this.metodePembayaran = metodePembayaran;
   }
 
@@ -47,6 +49,10 @@ public class Laporan {
 
   public double getTotalHarga() {
     return totalHarga;
+  }
+
+  public String getStatusPembayaran() {
+    return status;
   }
 
   public String getMetodePembayaran() {

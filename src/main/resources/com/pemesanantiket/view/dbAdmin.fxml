@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import java.net.URL?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.pemesanantiket.controller.DbAdmin" styleClass="main-container">
+
+  <stylesheets>
+    <URL value="@../css/dbAdmin.css"/>
+  </stylesheets>
+
+  <left>
+    <VBox styleClass="sidebar">
+      <VBox styleClass="brand-box">
+        <Label styleClass="brand-title" text="BeliTiketYuks"></Label>
+        <Label styleClass="brand-sub" text="Admin Control Panel"></Label>
+      </VBox>
+
+      <VBox styleClass="menu-list" VBox.vgrow="ALWAYS">
+        <Button fx:id="btnMenuPelanggan" styleClass="menu-btn, menu-aktif" text="Kelola Pelanggan" onAction="#showPelanggan"></Button>
+        <Button fx:id="btnMenuTiket" styleClass="menu-btn" text="Kelola Jenis Tiket" onAction="#showTiket"></Button>
+        <Button fx:id="btnMenuJadwal" styleClass="menu-btn" text="Kelola Jadwal Event" onAction="#showJadwal"></Button>
+        <Button fx:id="btnMenuLaporan" styleClass="menu-btn" text="Laporan Penghasilan" onAction="#showLaporan"></Button>
+      </VBox>
+
+      <VBox styleClass="sidebar-footer">
+        <Label fx:id="lblAdminName" styleClass="admin-name" text="Admin"></Label>
+        <Button fx:id="btnLogout" styleClass="btn-logout" text="Logout" onAction="#logout"></Button>
+      </VBox>
+    </VBox>
+  </left>
+
+  <center>
+    <StackPane styleClass="content-wrapper">
+
+      <VBox fx:id="panePelanggan" styleClass="page-section" visible="true" managed="true">
+        <HBox styleClass="page-header">
+          <Label styleClass="page-title" text="Manajemen Data Pelanggan"></Label>
+          <Region HBox.hgrow="ALWAYS"></Region>
+          <TextField fx:id="txtCariPelanggan" styleClass="search-input" promptText="Cari nama pelanggan..." onKeyReleased="#cariPelanggan"></TextField>
+        </HBox>
+
+        <HBox styleClass="split-body" VBox.vgrow="ALWAYS">
+
+          <VBox styleClass="form-card">
+            <Label styleClass="card-title" text="Form Pelanggan"></Label>
+            <Label styleClass="field-label" text="ID User (Akun Login)"></Label>
+            <TextField fx:id="txtPlIdUser" styleClass="form-input" promptText="Contoh: 2"></TextField>
+
+            <Label styleClass="field-label" text="Nama Lengkap"></Label>
+            <TextField fx:id="txtPlNama" styleClass="form-input" promptText="Masukkan nama pelanggan"></TextField>
+
+            <Label styleClass="field-label" text="Nomor Telepon"></Label>
+            <TextField fx:id="txtPlTelp" styleClass="form-input" promptText="08xxxxxxxxxx"></TextField>
+
+            <Label styleClass="field-label" text="Alamat"></Label>
+            <TextArea fx:id="txtPlAlamat" styleClass="form-textarea" promptText="Alamat lengkap pelanggan" prefRowCount="3" wrapText="true"></TextArea>
+
+            <HBox styleClass="form-actions">
+              <Button styleClass="btn-primary" text="Tambah" onAction="#tambahPelanggan"></Button>
+              <Button styleClass="btn-warning" text="Update" onAction="#updatePelanggan"></Button>
+            </HBox>
+            <HBox styleClass="form-actions">
+              <Button styleClass="btn-danger" text="Hapus" onAction="#hapusPelanggan"></Button>
+              <Button styleClass="btn-secondary" text="Reset" onAction="#resetFormPelanggan"></Button>
+            </HBox>
+          </VBox>
+
+          <VBox styleClass="table-card" HBox.hgrow="ALWAYS">
+            <TableView fx:id="tblPelanggan" VBox.vgrow="ALWAYS">
+              <columns>
+                <TableColumn fx:id="colPlId" text="ID" prefWidth="60"></TableColumn>
+                <TableColumn fx:id="colPlIdUser" text="ID User" prefWidth="75"></TableColumn>
+                <TableColumn fx:id="colPlNama" text="Nama Pelanggan" prefWidth="180"></TableColumn>
+                <TableColumn fx:id="colPlTelp" text="No. Telepon" prefWidth="140"></TableColumn>
+                <TableColumn fx:id="colPlAlamat" text="Alamat" prefWidth="240"></TableColumn>
+              </columns>
+            </TableView>
+          </VBox>
+        </HBox>
+      </VBox>
+
+      <VBox fx:id="paneTiket" styleClass="page-section" visible="false" managed="false">
+        <HBox styleClass="page-header">
+          <Label styleClass="page-title" text="Manajemen Jenis Tiket"></Label>
+          <Region HBox.hgrow="ALWAYS"></Region>
+          <TextField fx:id="txtCariTiket" styleClass="search-input" promptText="Cari jenis tiket..." onKeyReleased="#cariTiket"></TextField>
+        </HBox>
+
+        <HBox styleClass="split-body" VBox.vgrow="ALWAYS">
+          <VBox styleClass="form-card">
+            <Label styleClass="card-title" text="Form Jenis Tiket"></Label>
+            <Label styleClass="field-label" text="Nama Jenis Tiket"></Label>
+            <TextField fx:id="txtTkNama" styleClass="form-input" promptText="Contoh: VIP, Reguler, Festival"></TextField>
+
+            <Label styleClass="field-label" text="Faktor Harga (Pengali)"></Label>
+            <TextField fx:id="txtTkFaktor" styleClass="form-input" promptText="Contoh: 1.0 atau 1.5"></TextField>
+
+            <Label styleClass="field-label" text="Fasilitas"></Label>
+            <TextArea fx:id="txtTkFasilitas" styleClass="form-textarea" promptText="Deskripsi fasilitas tiket" prefRowCount="4" wrapText="true"></TextArea>
+
+            <HBox styleClass="form-actions">
+              <Button styleClass="btn-primary" text="Tambah" onAction="#tambahTiket"></Button>
+              <Button styleClass="btn-warning" text="Update" onAction="#updateTiket"></Button>
+            </HBox>
+            <HBox styleClass="form-actions">
+              <Button styleClass="btn-danger" text="Hapus" onAction="#hapusTiket"></Button>
+              <Button styleClass="btn-secondary" text="Reset" onAction="#resetFormTiket"></Button>
+            </HBox>
+          </VBox>
+
+          <VBox styleClass="table-card" HBox.hgrow="ALWAYS">
+            <TableView fx:id="tblTiket" VBox.vgrow="ALWAYS">
+              <columns>
+                <TableColumn fx:id="colTkId" text="ID" prefWidth="60"></TableColumn>
+                <TableColumn fx:id="colTkNama" text="Nama Jenis" prefWidth="160"></TableColumn>
+                <TableColumn fx:id="colTkFaktor" text="Faktor Harga" prefWidth="110"></TableColumn>
+                <TableColumn fx:id="colTkFasilitas" text="Fasilitas" prefWidth="340"></TableColumn>
+              </columns>
+            </TableView>
+          </VBox>
+        </HBox>
+      </VBox>
+
+      <VBox fx:id="paneJadwal" styleClass="page-section" visible="false" managed="false">
+        <HBox styleClass="page-header">
+          <Label styleClass="page-title" text="Manajemen Jadwal Event"></Label>
+          <Region HBox.hgrow="ALWAYS"></Region>
+          <TextField fx:id="txtCariJadwal" styleClass="search-input" promptText="Cari event / lokasi / tanggal..." onKeyReleased="#cariJadwal"></TextField>
+        </HBox>
+
+        <HBox styleClass="split-body" VBox.vgrow="ALWAYS">
+          <ScrollPane fitToWidth="true" styleClass="form-scroll">
+            <VBox styleClass="form-card">
+              <Label styleClass="card-title" text="Form Jadwal Event"></Label>
+
+              <Label styleClass="field-label" text="Nama Event"></Label>
+              <TextField fx:id="txtJdNama" styleClass="form-input" promptText="Nama konser / event"></TextField>
+
+              <Label styleClass="field-label" text="Lokasi Event"></Label>
+              <TextField fx:id="txtJdLokasi" styleClass="form-input" promptText="Stadion / Gedung / Kota"></TextField>
+
+              <Label styleClass="field-label" text="Tanggal Event"></Label>
+              <DatePicker fx:id="dpJdTanggal" styleClass="form-datepicker" maxWidth="Infinity"></DatePicker>
+
+              <Label styleClass="field-label" text="Jam Mulai"></Label>
+              <TextField fx:id="txtJdJam" styleClass="form-input" promptText="Contoh: 19:00:00"></TextField>
+
+              <Label styleClass="field-label" text="Harga Dasar (Rp)"></Label>
+              <TextField fx:id="txtJdHarga" styleClass="form-input" promptText="Contoh: 150000"></TextField>
+
+              <HBox spacing="8.0" alignment="CENTER_LEFT">
+                <TextField fx:id="txtJdFoto" promptText="Nama file foto..." editable="false" HBox.hgrow="ALWAYS" />
+                <Button text="Pilih Foto" onAction="#pilihFotoJadwal" />
+              </HBox>
+
+              
+
+              <HBox styleClass="form-actions">
+                <Button styleClass="btn-primary" text="Tambah" onAction="#tambahJadwal"></Button>
+                <Button styleClass="btn-warning" text="Update" onAction="#updateJadwal"></Button>
+              </HBox>
+              <HBox styleClass="form-actions">
+                <Button styleClass="btn-danger" text="Hapus" onAction="#hapusJadwal"></Button>
+                <Button styleClass="btn-secondary" text="Reset" onAction="#resetFormJadwal"></Button>
+              </HBox>
+            </VBox>
+          </ScrollPane>
+
+          <VBox spacing="12" HBox.hgrow="ALWAYS">
+            <VBox styleClass="table-card" VBox.vgrow="ALWAYS">
+              <TableView fx:id="tblJadwal" VBox.vgrow="ALWAYS">
+                <columns>
+                  <TableColumn fx:id="colJdId" text="ID" prefWidth="50"></TableColumn>
+                  <TableColumn fx:id="colJdNama" text="Nama Event" prefWidth="170"></TableColumn>
+                  <TableColumn fx:id="colJdLokasi" text="Lokasi" prefWidth="140"></TableColumn>
+                  <TableColumn fx:id="colJdTanggal" text="Tanggal" prefWidth="100"></TableColumn>
+                  <TableColumn fx:id="colJdJam" text="Jam" prefWidth="80"></TableColumn>
+                  <TableColumn fx:id="colJdHarga" text="Harga Dasar" prefWidth="110"></TableColumn>
+                  <TableColumn fx:id="colJdFoto" text="Foto" prefWidth="100"></TableColumn>
+                </columns>
+              </TableView>
+            </VBox>
+
+            <VBox styleClass="table-card" spacing="8">
+              <Label fx:id="lblJadwalTerpilih" styleClass="card-title" text="Alokasi Kuota Tiket (Pilih jadwal di tabel atas)"></Label>
+              <HBox spacing="10" alignment="CENTER_LEFT">
+                <ComboBox fx:id="cbJadwalTiket" promptText="Pilih Jenis Tiket..." prefWidth="200"></ComboBox>
+                <TextField fx:id="txtJtKuota" styleClass="form-input" promptText="Kuota (misal: 50)" prefWidth="140"></TextField>
+                <Button styleClass="btn-primary" text="Simpan Kuota" onAction="#simpanJadwalTiket"></Button>
+                <Button styleClass="btn-danger" text="Hapus Tiket" onAction="#hapusJadwalTiket"></Button>
+              </HBox>
+              <TableView fx:id="tblJadwalTiket" prefHeight="150">
+                <columns>
+                  <TableColumn fx:id="colJtIdTiket" text="ID Tiket" prefWidth="80"></TableColumn>
+                  <TableColumn fx:id="colJtNamaTiket" text="Jenis Tiket" prefWidth="200"></TableColumn>
+                  <TableColumn fx:id="colJtKuota" text="Kuota Tersedia" prefWidth="140"></TableColumn>
+                  <TableColumn fx:id="colJtFasilitas" text="Fasilitas" prefWidth="300"></TableColumn>
+                </columns>
+              </TableView>
+            </VBox>
+          </VBox>
+        </HBox>
+      </VBox>
+
+      <VBox fx:id="paneLaporan" styleClass="page-section" visible="false" managed="false">
+        <HBox styleClass="page-header">
+          <Label styleClass="page-title" text="Laporan Penghasilan Periode"></Label>
+        </HBox>
+
+        <HBox styleClass="filter-bar">
+          <VBox styleClass="filter-group">
+            <Label styleClass="field-label" text="Dari Tanggal"></Label>
+            <DatePicker fx:id="dpLapMulai"></DatePicker>
+          </VBox>
+
+          <VBox styleClass="filter-group">
+            <Label styleClass="field-label" text="Sampai Tanggal"></Label>
+            <DatePicker fx:id="dpLapSelesai"></DatePicker>
+          </VBox>
+
+          <VBox styleClass="filter-btn-box">
+            <Button styleClass="btn-primary" text="Tampilkan Laporan" onAction="#filterLaporan"></Button>
+          </VBox>
+
+          <Region HBox.hgrow="ALWAYS"></Region>
+
+          <VBox styleClass="summary-card">
+            <Label styleClass="summary-label" text="Total Pendapatan Periode Ini"></Label>
+            <Label fx:id="lblTotalPendapatan" styleClass="summary-value" text="Rp 0"></Label>
+          </VBox>
+        </HBox>
+
+        <VBox styleClass="table-card" VBox.vgrow="ALWAYS">
+          <TableView fx:id="tblLaporan" VBox.vgrow="ALWAYS">
+            <columns>
+              <TableColumn fx:id="colLpId" text="ID Order" prefWidth="75"></TableColumn>
+              <TableColumn fx:id="colLpTanggal" text="Tanggal Pesan" prefWidth="130"></TableColumn>
+              <TableColumn fx:id="colLpPelanggan" text="Pelanggan" prefWidth="140"></TableColumn>
+              <TableColumn fx:id="colLpJadwal" text="Event" prefWidth="150"></TableColumn>
+              <TableColumn fx:id="colLpTiket" text="Jenis Tiket" prefWidth="110"></TableColumn>
+              <TableColumn fx:id="colLpJumlah" text="Qty" prefWidth="60"></TableColumn>
+              <TableColumn fx:id="colLpTotal" text="Subtotal" prefWidth="120"></TableColumn>
+              <TableColumn fx:id="colLpStatus" text="Status" prefWidth="120"></TableColumn>
+              <TableColumn fx:id="colLpMetode" text="Metode Bayar" prefWidth="120"></TableColumn>
+            </columns>
+          </TableView>
+        </VBox>
+      </VBox>
+
+    </StackPane>
+  </center>
+</BorderPane>

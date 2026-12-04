@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import java.net.URL?>
+
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.pemesanantiket.controller.TiketSayaController" styleClass="main-container">
+
+  <stylesheets>
+    <URL value="@../css/tiketSaya.css"/>
+  </stylesheets>
+
+  <VBox styleClass="tiket-info-left" HBox.hgrow="ALWAYS">
+    <HBox styleClass="tiket-header-row">
+      <Label fx:id="lblKodeBooking" styleClass="kode-booking" text="#TKT-001"/>
+      <Label fx:id="lblStatus" styleClass="status-badge" text="LUNAS"/>
+    </HBox>
+
+    <Label fx:id="lblNamaKonser" styleClass="nama-konser-tiket" text="Nama Konser"/>
+
+    <HBox styleClass="detail-row">
+      <ImageView fitHeight="14" fitWidth="14" preserveRatio="true">
+        <image>
+          <Image url="@../images/tools/schedule.png"/>
+        </image>
+      </ImageView>
+      <Label fx:id="lblTanggal" styleClass="detail-text" text="2026-12-25"/>
+    </HBox>
+
+    <HBox styleClass="detail-row">
+      <ImageView fitHeight="14" fitWidth="14" preserveRatio="true">
+        <image>
+          <Image url="@../images/tools/placeholder.png"/>
+        </image>
+      </ImageView>
+      <Label fx:id="lblLokasi" styleClass="detail-text" text="Lokasi Konser"/>
+    </HBox>
+  </VBox>
+
+  <Separator orientation="VERTICAL" styleClass="tiket-divider"/>
+
+  <VBox styleClass="tiket-info-right">
+    <Label fx:id="lblKategoriTiket" styleClass="kategori-tiket" text="VIP (2x)"/>
+    <Label fx:id="lblTotalHarga" styleClass="total-harga-tiket" text="Rp 400.000"/>
+  </VBox>
+
+</HBox>

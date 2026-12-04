@@ -17,10 +17,10 @@ public class UserDAO {
       ps.setString(1, username);
       ps.setString(2, password);
 
-      ResultSet rs = ps.executeQuery();
-
-      if (rs.next()) {
-        return new Users(rs.getInt("id_user"), rs.getString("username"), rs.getString("role"));
+      try (ResultSet rs = ps.executeQuery()) {
+        if (rs.next()) {
+          return new Users(rs.getInt("id_user"), rs.getString("username"), rs.getString("role"));
+        }
       }
     } catch (Exception e) {
       System.out.println("Error DAO" + e.getMessage());

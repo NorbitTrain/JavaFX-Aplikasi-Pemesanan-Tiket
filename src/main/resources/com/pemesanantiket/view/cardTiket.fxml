@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import java.net.URL?>
+
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.pemesanantiket.controller.CardTiket" styleClass="main-container">
+  <stylesheets>
+    <URL value="@../css/cardTiket.css"></URL>
+  </stylesheets>
+
+  <VBox styleClass="info-tiket">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+      <Label fx:id="lblTiket" styleClass="tiket-nama" text="VIP" />
+      <Label fx:id="lblKuota" styleClass="kuota-badge" text="Sisa: 0" />
+    </HBox>
+    <Label fx:id="lblFasilitas" styleClass="fasilitas" text="fasilitas"></Label>
+    <Label fx:id="lblHarga" styleClass="harga" text=""></Label>
+  </VBox>
+
+  <HBox styleClass="box-jum">
+    <Button styleClass="btn-kurang" text="-" onAction="#minus"></Button>
+    <Label fx:id="lblJumlah" styleClass="jumlah-beli" text="0"></Label>
+    <Button styleClass="btn-tambah" text="+" onAction="#plus"></Button>
+  </HBox>
+</HBox>

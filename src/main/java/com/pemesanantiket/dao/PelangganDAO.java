@@ -15,14 +15,15 @@ public class PelangganDAO {
     try (Connection conn = Koneksi.getConnection();
         PreparedStatement ps = conn.prepareStatement(sql)) {
       ps.setInt(1, idUser);
-      ResultSet rs = ps.executeQuery();
-      if (rs.next()) {
-        return new Pelanggan(
-            rs.getInt("id_pelanggan"),
-            rs.getInt("id_user"),
-            rs.getString("nama"),
-            rs.getString("no_telp"),
-            rs.getString("alamat"));
+      try (ResultSet rs = ps.executeQuery()) {
+        if (rs.next()) {
+          return new Pelanggan(
+              rs.getInt("id_pelanggan"),
+              rs.getInt("id_user"),
+              rs.getString("nama"),
+              rs.getString("no_telp"),
+              rs.getString("alamat"));
+        }
       }
     } catch (Exception e) {
       e.printStackTrace();
@@ -34,17 +35,17 @@ public class PelangganDAO {
     List<Pelanggan> pelangganList = new ArrayList<>();
     String sql = "SELECT * FROM pelanggan";
     try (Connection conn = Koneksi.getConnection();
-        PreparedStatement ps = conn.prepareStatement(sql);
-        ResultSet rs = ps.executeQuery()) {
-      while (rs.next()) {
-        Pelanggan pelanggan =
-            new Pelanggan(
-                rs.getInt("id_pelanggan"),
-                rs.getInt("id_user"),
-                rs.getString("nama"),
-                rs.getString("no_telp"),
-                rs.getString("alamat"));
-        pelangganList.add(pelanggan);
+        PreparedStatement ps = conn.prepareStatement(sql)) {
+      try (ResultSet rs = ps.executeQuery()) {
+        while (rs.next()) {
+          Pelanggan pelanggan = new Pelanggan(
+              rs.getInt("id_pelanggan"),
+              rs.getInt("id_user"),
+              rs.getString("nama"),
+              rs.getString("no_telp"),
+              rs.getString("alamat"));
+          pelangganList.add(pelanggan);
+        }
       }
     } catch (Exception e) {
       e.printStackTrace();
@@ -69,8 +70,7 @@ public class PelangganDAO {
   }
 
   public boolean updatePelanggan(Pelanggan pelanggan) {
-    String sql =
-        "UPDATE pelanggan SET nama = ?, no_telp = ?, alamat = ? WHERE id_pelanggan = ?";
+    String sql = "UPDATE pelanggan SET nama = ?, no_telp = ?, alamat = ? WHERE id_pelanggan = ?";
     try (Connection conn = Koneksi.getConnection();
         PreparedStatement ps = conn.prepareStatement(sql)) {
       ps.setString(1, pelanggan.getNama());
@@ -104,16 +104,16 @@ public class PelangganDAO {
     try (Connection conn = Koneksi.getConnection();
         PreparedStatement ps = conn.prepareStatement(sql)) {
       ps.setString(1, "%" + name + "%");
-      ResultSet rs = ps.executeQuery();
-      while (rs.next()) {
-        Pelanggan pelanggan =
-            new Pelanggan(
-                rs.getInt("id_pelanggan"),
-                rs.getInt("id_user"),
-                rs.getString("nama"),
-                rs.getString("no_telp"),
-                rs.getString("alamat"));
-        pelangganList.add(pelanggan);
+      try (ResultSet rs = ps.executeQuery()) {
+        while (rs.next()) {
+          Pelanggan pelanggan = new Pelanggan(
+              rs.getInt("id_pelanggan"),
+              rs.getInt("id_user"),
+              rs.getString("nama"),
+              rs.getString("no_telp"),
+              rs.getString("alamat"));
+          pelangganList.add(pelanggan);
+        }
       }
     } catch (Exception e) {
       e.printStackTrace();
