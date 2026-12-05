@@ -139,23 +139,43 @@ public class PemesananDAO {
     }
   }
 
-  public boolean updateStatusLunas(int idPemesanan) {
-    String sql = "UPDATE pemesanan SET status = 'Lunas' WHERE id_pemesanan = ?";
+public boolean updateStatusLunas(int idPemesanan) {
+    String sql = "UPDATE pemesanan "
+            + "SET status = 'Lunas' "
+            + "WHERE id_pemesanan = ? "
+            + "AND status = 'Pending' "
+            + "AND tanggal_pesan >= NOW() - INTERVAL 15 MINUTE";
+    try (Connection conn = Koneksi.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setInt(1, idPemesanan);
+        return ps.executeUpdate() > 0;
+    } catch (Exception e) {
+        e.printStackTrace();
+        return false;
+    }
+}
+
+  public LocalDateTime getTanggalPemesanan(int idPemesanan) {
+    String sql = "SELECT tanggal_pesan FROM pemesanan WHERE id_pemesanan = ?";
     try (Connection conn = Koneksi.getConnection();
         PreparedStatement ps = conn.prepareStatement(sql)) {
       ps.setInt(1, idPemesanan);
-      return ps.executeUpdate() > 0;
+      try (ResultSet rs = ps.executeQuery()) {
+        if (rs.next()) {
+          return rs.getTimestamp("tanggal_pesan").toLocalDateTime();
+        }
+      }
     } catch (Exception e) {
       e.printStackTrace();
-      return false;
     }
+    return null;
   }
 
   public void batalPemesanan(int idPemesanan) {
-    String sqlCekStatus = "SELECT status FROM pemesanan WHERE id_pemesanan = ?";
+    String sqlCekStatus = "SELECT status FROM pemesanan WHERE id_pemesanan = ? FOR UPDATE";
     String sqlGetDetail = "SELECT id_jadwal, id_tiket, jumlah FROM detail_pemesanan WHERE id_pemesanan = ?";
     String sqlKembalikanStok = "UPDATE jadwal_tiket SET kuota = kuota + ? WHERE id_jadwal = ? AND id_tiket = ?";
-    String sqlUbahStatus = "UPDATE pemesanan SET status = 'Dibatalkan' WHERE id_pemesanan = ?";
+    String sqlUbahStatus = "UPDATE pemesanan SET status = 'Batal' WHERE id_pemesanan = ?";
 
     try (Connection conn = Koneksi.getConnection()) {
       conn.setAutoCommit(false);
