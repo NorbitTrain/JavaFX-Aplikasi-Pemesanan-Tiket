@@ -42,6 +42,16 @@
                   <Label fx:id="lblTotalBayar" styleClass="nilai-total" text="Rp 0"></Label>
                 </VBox>
               </HBox>
+
+              <VBox alignment="CENTER" spacing="6" style="-fx-padding: 15 0 15 0;">
+                <Label text="Sisa Waktu Pembayaran"
+                 style="-fx-font-size: 14px; -fx-text-fill: #666666;"/>
+
+               <Label fx:id="lblTimer"
+                 text="15:00"
+                 style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #e53935;"/>
+              </VBox>
+
               <VBox styleClass="box-kode">
                 <Label fx:id="lblJudulKode" styleClass="judul-kode" text="Kode Pembayaran:"></Label>
                 
