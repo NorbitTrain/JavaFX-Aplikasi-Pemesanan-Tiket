@@ -12,8 +12,10 @@
   <stylesheets>
     <URL value="@../css/cardHome.css"/>
   </stylesheets>
-  <ImageView fx:id="imgFoto" styleClass="foto-konser" preserveRatio="true"></ImageView>
-
+  <StackPane fx:id="fotoKonser" styleClass="foto-konser">
+      <ImageView fx:id="imgFoto" styleClass="foto-konser" preserveRatio="true"></ImageView>
+  </StackPane>
+  
   <VBox styleClass="label-card">
     <Label fx:id="lblNama" styleClass="nama-event" wrapText="true" minHeight="-Infinity" text="nama event"></Label>
     <HBox styleClass="box">

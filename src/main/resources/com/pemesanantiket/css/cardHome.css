@@ -3,47 +3,66 @@
   -fx-blue-hover: #569be0;
   -fx-orange: #ff9800;
   -fx-orange-hover: #ffb74b;
-  -fx-light: #ffff;
+  -fx-light: #ffffff;
   -fx-gray: #cdcdcd;
 }
 
 .konser-home-card {
-  -fx-padding: 0px 30px 0px 30px;
+  -fx-padding: 0px 30px;
 }
 
 .event-card {
   -fx-pref-width: 220px;
+  -fx-min-width: 220px;
   -fx-max-width: 220px;
   -fx-pref-height: 400px;
+  -fx-min-height: 400px;
   -fx-max-height: 400px;
-  -fx-border-color: transparent;
-  -fx-border-width: 0;
   -fx-background-color: #f0e5bf;
   -fx-effect: dropshadow(gaussian, #e0e0e0, 15, 0, -10, -10);
-  -fx-border-radius: 20px 0px;
   -fx-background-radius: 0px 0px 20px 0px;
   -fx-padding: 10px;
 }
 
 .foto-konser {
-  -fx-fit-width: 220px;
-  -fx-max-width: infinity;
+  -fx-pref-width: 200px;
+  -fx-min-width: 200px;
+  -fx-max-width: 200px;
+  -fx-pref-height: 125px;
+  -fx-min-height: 125px;
+  -fx-max-height: 125px;
+  -fx-background-color: #e5d8ad;
+  -fx-alignment: center;
 }
 
+.label-card {
+  -fx-padding: 12px 5px 5px 5px;
+  -fx-spacing: 8px;
+}
 
 .nama-event {
-  -fx-font-size: 18px;
+  -fx-font-size: 17px;
   -fx-font-weight: bold;
   -fx-wrap-text: true;
 }
 
-.label-card {
-  -fx-padding: 10px 15px;
+.box {
   -fx-spacing: 8px;
+  -fx-alignment: center-left;
+}
+
+.text-card {
+  -fx-font-size: 13px;
+  -fx-wrap-text: true;
+}
+
+.box-harga {
+  -fx-spacing: 2px;
+  -fx-padding: 4px 0px 0px 0px;
 }
 
 .desc-harga {
-  -fx-font-size: 14px;
+  -fx-font-size: 13px;
 }
 
 .text-harga {
@@ -51,39 +70,21 @@
   -fx-font-size: 18px;
 }
 
-
-.box {
-  -fx-spacing: 10px;
-  -fx-alignment: center_left;
-}
-
-.text-card {
-  -fx-font-size: 14px;
-  -fx-wrap-text: true;
-}
-
 .beli-btn {
   -fx-background-color: -fx-orange;
-  -fx-pref-width: 200px;
-  -fx-pref-height: 45px;
+  -fx-pref-width: 190px;
+  -fx-max-width: Infinity;
+  -fx-pref-height: 42px;
   -fx-background-radius: 10px 0px;
   -fx-font-size: 14px;
   -fx-font-weight: bold;
   -fx-graphic-text-gap: 10px;
+  -fx-cursor: hand;
 }
 
 .beli-btn:hover {
   -fx-background-color: -fx-orange-hover;
   -fx-text-fill: white;
-  -fx-scale-x: 1.05;
-  -fx-scale-y: 1.05;
-  -fx-padding: 0px 25px 0px 0px;
-}
-
-.box-harga {
-  -fx-spacing: 2px;
-}
-
-.box-btn {
-  -fx-spacing: 5px;
+  -fx-scale-x: 1.03;
+  -fx-scale-y: 1.03;
 }

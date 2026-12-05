@@ -1,22 +1,18 @@
 package com.pemesanantiket.controller;
 
-import com.pemesanantiket.Utils.FormatRupiah;
-import com.pemesanantiket.Utils.ImageHelper;
-import com.pemesanantiket.Utils.UserSession;
+import com.pemesanantiket.Utils.*;
 import com.pemesanantiket.model.*;
-import javafx.animation.FadeTransition;
-import javafx.animation.ParallelTransition;
-import javafx.animation.TranslateTransition;
+import javafx.animation.*;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
+import javafx.scene.image.*;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.scene.Scene;
+import javafx.scene.layout.StackPane;
 
 public class CardHomeController {
   @FXML
@@ -33,6 +29,14 @@ public class CardHomeController {
   private Button btnBeli;
   @FXML
   private ImageView cartIcon;
+  @FXML
+  private StackPane fotoKonser;
+
+  @FXML
+  public void initialize() {
+    javafx.scene.shape.Rectangle clip = new javafx.scene.shape.Rectangle(200, 125);
+    fotoKonser.setClip(clip);
+  }
 
   public void setData(Jadwal jadwal) {
     lblNama.setText(jadwal.getNamaEvent());
@@ -40,6 +44,9 @@ public class CardHomeController {
     lblLokasi.setText(jadwal.getLokasiEvent());
     lblHarga.setText(FormatRupiah.format(jadwal.getHargaDasar()));
 
+    imgFoto.setFitWidth(200);
+    imgFoto.setFitHeight(125);
+    imgFoto.setPreserveRatio(true);
     imgFoto.setImage(ImageHelper.loadFotoEvent(jadwal.getFoto()));
 
     String namaFileFoto = jadwal.getFoto() != null ? jadwal.getFoto().trim() : "";
