@@ -84,6 +84,8 @@ public class DbAdmin {
   @FXML
   private DatePicker dpLapMulai, dpLapSelesai;
   @FXML
+  private ComboBox<String> cbLapEvent;
+  @FXML
   private Label lblTotalPendapatan;
   @FXML
   private TableView<Laporan> tblLaporan;
@@ -119,6 +121,8 @@ public class DbAdmin {
 
     dpLapMulai.setValue(LocalDate.now().minusDays(30));
     dpLapSelesai.setValue(LocalDate.now());
+    cbLapEvent.setItems(FXCollections.observableArrayList(laporanDAO.getNamaEvent()));
+    cbLapEvent.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> filterLaporan());
     filterLaporan();
   }
 
@@ -619,7 +623,7 @@ public class DbAdmin {
     String mulai = dpLapMulai.getValue().toString();
     String selesai = dpLapSelesai.getValue().toString();
 
-    List<Laporan> data = laporanDAO.getLaporanPenjualan(mulai, selesai);
+    List<Laporan> data = laporanDAO.getLaporanPenjualan(mulai, selesai, cbLapEvent.getValue());
     tblLaporan.setItems(FXCollections.observableArrayList(data));
 
     double total = data.stream().filter(l -> "Lunas".equals(l.getStatusPembayaran()))
