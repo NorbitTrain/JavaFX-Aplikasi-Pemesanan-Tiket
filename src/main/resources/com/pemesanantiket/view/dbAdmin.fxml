@@ -223,6 +223,11 @@
             <DatePicker fx:id="dpLapSelesai"></DatePicker>
           </VBox>
 
+          <VBox styleClass="filter-group">
+            <Label styleClass="field-label" text="Nama Event"></Label>
+            <ComboBox fx:id="cbLapEvent" styleClass="form-input" promptText="Semua Event" prefWidth="200"></ComboBox>
+          </VBox>
+
           <VBox styleClass="filter-btn-box">
             <Button styleClass="btn-primary" text="Tampilkan Laporan" onAction="#filterLaporan"></Button>
           </VBox>
