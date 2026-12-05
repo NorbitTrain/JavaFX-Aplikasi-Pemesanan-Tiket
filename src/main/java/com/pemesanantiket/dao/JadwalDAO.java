@@ -38,7 +38,7 @@ public class JadwalDAO {
   }
 
   public void insertJadwal(Jadwal jadwal) {
-    String sql = "INSERT INTO jadwal (nama_event, lokasi_event, tanggal, jam, kapasitas, harga_dasar, foto) VALUES (?, ?, ?, ?, ?, ?, ?)";
+    String sql = "INSERT INTO jadwal (nama_event, lokasi_event, tanggal, jam, harga_dasar, foto) VALUES (?, ?, ?, ?, ?, ?)";
 
     try (Connection conn = Koneksi.getConnection();
         PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -46,8 +46,8 @@ public class JadwalDAO {
       ps.setString(2, jadwal.getLokasiEvent());
       ps.setString(3, jadwal.getTanggal());
       ps.setString(4, jadwal.getJam());
-      ps.setDouble(6, jadwal.getHargaDasar());
-      ps.setString(7, jadwal.getFoto());
+      ps.setDouble(5, jadwal.getHargaDasar());
+      ps.setString(6, jadwal.getFoto());
 
       ps.executeUpdate();
     } catch (Exception e) {
@@ -56,7 +56,7 @@ public class JadwalDAO {
   }
 
   public void updateJadwal(Jadwal jadwal) {
-    String sql = "UPDATE jadwal SET nama_event = ?, lokasi_event = ?, tanggal = ?, jam = ?, kapasitas = ?, harga_dasar = ?, foto = ? WHERE id_jadwal = ?";
+    String sql = "UPDATE jadwal SET nama_event = ?, lokasi_event = ?, tanggal = ?, jam = ?, harga_dasar = ?, foto = ? WHERE id_jadwal = ?";
 
     try (Connection conn = Koneksi.getConnection();
         PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -64,9 +64,9 @@ public class JadwalDAO {
       ps.setString(2, jadwal.getLokasiEvent());
       ps.setString(3, jadwal.getTanggal());
       ps.setString(4, jadwal.getJam());
-      ps.setDouble(6, jadwal.getHargaDasar());
-      ps.setString(7, jadwal.getFoto());
-      ps.setInt(8, jadwal.getIdJadwal());
+      ps.setDouble(5, jadwal.getHargaDasar());
+      ps.setString(6, jadwal.getFoto());
+      ps.setInt(7, jadwal.getIdJadwal());
 
       ps.executeUpdate();
     } catch (Exception e) {
