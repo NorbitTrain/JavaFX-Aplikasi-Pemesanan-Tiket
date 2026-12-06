@@ -11,7 +11,6 @@ import com.pemesanantiket.model.pembayaran.*;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.*;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -251,6 +250,7 @@ public class Pembelian {
     } catch (JadwalLewatException e) {
       Popup.showWarning("Pesanan Gagal", "Maaf Pesanan Anda Gagal Karena Tiket Sudah Kadaluarsa");
     } catch (TiketHabisException e) {
+      Popup.showWarning("Pesanan Gagal", "Maaf Pesanan Anda Gagal Karena Tiket Sudah Habis");
     } catch (Exception e) {
       e.printStackTrace();
     }
