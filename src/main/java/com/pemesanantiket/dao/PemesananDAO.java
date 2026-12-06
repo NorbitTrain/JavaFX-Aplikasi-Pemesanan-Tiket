@@ -175,7 +175,7 @@ public class PemesananDAO {
     String sqlCekStatus = "SELECT status FROM pemesanan WHERE id_pemesanan = ? FOR UPDATE";
     String sqlGetDetail = "SELECT id_jadwal, id_tiket, jumlah FROM detail_pemesanan WHERE id_pemesanan = ?";
     String sqlKembalikanStok = "UPDATE jadwal_tiket SET kuota = kuota + ? WHERE id_jadwal = ? AND id_tiket = ?";
-    String sqlUbahStatus = "UPDATE pemesanan SET status = 'Batal' WHERE id_pemesanan = ?";
+    String sqlUbahStatus = "UPDATE pemesanan SET status = 'Dibatalkan' WHERE id_pemesanan = ?";
 
     try (Connection conn = Koneksi.getConnection()) {
       conn.setAutoCommit(false);
