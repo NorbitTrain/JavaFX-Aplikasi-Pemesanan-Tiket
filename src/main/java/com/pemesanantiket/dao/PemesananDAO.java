@@ -23,7 +23,7 @@ public class PemesananDAO {
       double total) throws TiketHabisException, JadwalLewatException, Exception {
 
     JenisTiketDAO tiketDAO = new JenisTiketDAO();
-    List<JenisTiket> listTiket = tiketDAO.getAllJenisTiketByIdJadwal(jadwal.getIdJadwal());
+    List<JenisTiket> listTiket = tiketDAO.getAllByIdJadwal(jadwal.getIdJadwal());
     Map<Integer, Double> mapFaktor = new HashMap<>();
     for (JenisTiket jt : listTiket) {
       mapFaktor.put(jt.getIdTiket(), jt.getFaktorHarga());
@@ -139,21 +139,21 @@ public class PemesananDAO {
     }
   }
 
-public boolean updateStatusLunas(int idPemesanan) {
+  public boolean updateStatusLunas(int idPemesanan) {
     String sql = "UPDATE pemesanan "
-            + "SET status = 'Lunas' "
-            + "WHERE id_pemesanan = ? "
-            + "AND status = 'Pending' "
-            + "AND tanggal_pesan >= NOW() - INTERVAL 15 MINUTE";
+        + "SET status = 'Lunas' "
+        + "WHERE id_pemesanan = ? "
+        + "AND status = 'Pending' "
+        + "AND tanggal_pesan >= NOW() - INTERVAL 15 MINUTE";
     try (Connection conn = Koneksi.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
-        ps.setInt(1, idPemesanan);
-        return ps.executeUpdate() > 0;
+        PreparedStatement ps = conn.prepareStatement(sql)) {
+      ps.setInt(1, idPemesanan);
+      return ps.executeUpdate() > 0;
     } catch (Exception e) {
-        e.printStackTrace();
-        return false;
+      e.printStackTrace();
+      return false;
     }
-}
+  }
 
   public LocalDateTime getTanggalPemesanan(int idPemesanan) {
     String sql = "SELECT tanggal_pesan FROM pemesanan WHERE id_pemesanan = ?";

@@ -195,7 +195,7 @@ public class AuthController {
           DbPelanggan dbCtrl = loader.getController();
 
           PelangganDAO plDAO = new PelangganDAO();
-          Pelanggan pl = plDAO.getPelangganById(user.getIdUser());
+          Pelanggan pl = plDAO.ambilById(user.getIdUser());
 
           dbCtrl.setUser(user);
           dbCtrl.setName(pl);

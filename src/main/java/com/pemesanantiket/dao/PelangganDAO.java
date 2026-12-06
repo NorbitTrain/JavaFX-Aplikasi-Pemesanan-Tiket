@@ -8,9 +8,10 @@ import com.pemesanantiket.config.Koneksi;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PelangganDAO {
+public class PelangganDAO implements Dao<Pelanggan, Integer> {
 
-  public Pelanggan getPelangganById(int idUser) {
+  @Override
+  public Pelanggan ambilById(Integer idUser) {
     String sql = "SELECT * FROM pelanggan WHERE id_user = ?";
     try (Connection conn = Koneksi.getConnection();
         PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -31,7 +32,8 @@ public class PelangganDAO {
     return null;
   }
 
-  public List<Pelanggan> getAllPelanggan() {
+  @Override
+  public List<Pelanggan> ambilSemua() {
     List<Pelanggan> pelangganList = new ArrayList<>();
     String sql = "SELECT * FROM pelanggan";
     try (Connection conn = Koneksi.getConnection();
@@ -51,6 +53,21 @@ public class PelangganDAO {
       e.printStackTrace();
     }
     return pelangganList;
+  }
+
+  @Override
+  public void save(Pelanggan pelanggan) {
+    insertPelanggan(pelanggan);
+  }
+
+  @Override
+  public void update(Pelanggan pelanggan) {
+    updatePelanggan(pelanggan);
+  }
+
+  @Override
+  public void delete(Integer id) {
+    deletePelanggan(id);
   }
 
   public boolean insertPelanggan(Pelanggan pelanggan) {

@@ -117,7 +117,7 @@ public class DbAdmin {
     loadPelanggan();
     loadTiket();
     loadJadwal();
-    cbJadwalTiket.setItems(FXCollections.observableArrayList(jenisTiketDAO.getAllJenisTiket()));
+    cbJadwalTiket.setItems(FXCollections.observableArrayList(jenisTiketDAO.ambilSemua()));
 
     dpLapMulai.setValue(LocalDate.now().minusDays(30));
     dpLapSelesai.setValue(LocalDate.now());
@@ -162,7 +162,7 @@ public class DbAdmin {
   public void showJadwal() {
     switchPane(paneJadwal, btnMenuJadwal);
     loadJadwal();
-    cbJadwalTiket.setItems(FXCollections.observableArrayList(jenisTiketDAO.getAllJenisTiket()));
+    cbJadwalTiket.setItems(FXCollections.observableArrayList(jenisTiketDAO.ambilSemua()));
   }
 
   @FXML
@@ -190,7 +190,7 @@ public class DbAdmin {
   }
 
   private void loadPelanggan() {
-    tblPelanggan.setItems(FXCollections.observableArrayList(pelangganDAO.getAllPelanggan()));
+    tblPelanggan.setItems(FXCollections.observableArrayList(pelangganDAO.ambilSemua()));
   }
 
   @FXML
@@ -287,7 +287,7 @@ public class DbAdmin {
   }
 
   private void loadTiket() {
-    tblTiket.setItems(FXCollections.observableArrayList(jenisTiketDAO.getAllJenisTiket()));
+    tblTiket.setItems(FXCollections.observableArrayList(jenisTiketDAO.ambilSemua()));
   }
 
   @FXML
@@ -312,7 +312,7 @@ public class DbAdmin {
         return;
       }
 
-      jenisTiketDAO.insertJenisTiket(new JenisTiket(0, nama, fasilitas, faktor, 0));
+      jenisTiketDAO.save(new JenisTiket(0, nama, fasilitas, faktor, 0));
       Popup.showInfo("Sukses", "Jenis tiket berhasil ditambahkan.");
       resetFormTiket();
       loadTiket();
@@ -332,7 +332,7 @@ public class DbAdmin {
       double faktor = Double.parseDouble(txtTkFaktor.getText().trim());
       String fasilitas = txtTkFasilitas.getText().trim();
 
-      jenisTiketDAO.updateJenisTiket(new JenisTiket(selectedTiket.getIdTiket(), nama, fasilitas, faktor, 0));
+      jenisTiketDAO.update(new JenisTiket(selectedTiket.getIdTiket(), nama, fasilitas, faktor, 0));
       Popup.showInfo("Sukses", "Jenis tiket berhasil diperbarui.");
       resetFormTiket();
       loadTiket();
@@ -347,7 +347,7 @@ public class DbAdmin {
       Popup.showWarning("Peringatan", "Pilih jenis tiket yang ingin dihapus!");
       return;
     }
-    jenisTiketDAO.deleteJenisTiket(selectedTiket.getIdTiket());
+    jenisTiketDAO.delete(selectedTiket.getIdTiket());
     Popup.showInfo("Sukses", "Jenis tiket berhasil dihapus.");
     resetFormTiket();
     loadTiket();
@@ -439,7 +439,7 @@ public class DbAdmin {
   }
 
   private void loadJadwalTiket(int idJadwal) {
-    tblJadwalTiket.setItems(FXCollections.observableArrayList(jenisTiketDAO.getAllJenisTiketByIdJadwal(idJadwal)));
+    tblJadwalTiket.setItems(FXCollections.observableArrayList(jenisTiketDAO.getAllByIdJadwal(idJadwal)));
   }
 
   @FXML

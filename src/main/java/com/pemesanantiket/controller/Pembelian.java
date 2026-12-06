@@ -103,7 +103,7 @@ public class Pembelian {
     hargaTiket.clear();
 
     JenisTiketDAO dao = new JenisTiketDAO();
-    List<JenisTiket> listTiket = dao.getAllJenisTiketByIdJadwal(jadwalInput.getIdJadwal());
+    List<JenisTiket> listTiket = dao.getAllByIdJadwal(jadwalInput.getIdJadwal());
 
     if (listTiket.isEmpty()) {
       System.out.println("Cek Data Base Tiket");

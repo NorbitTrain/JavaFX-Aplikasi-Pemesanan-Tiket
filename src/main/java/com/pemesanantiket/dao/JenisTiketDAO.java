@@ -9,9 +9,10 @@ import java.util.List;
 import com.pemesanantiket.config.Koneksi;
 import com.pemesanantiket.model.JenisTiket;
 
-public class JenisTiketDAO {
+public class JenisTiketDAO implements Dao<JenisTiket, Integer> {
 
-  public List<JenisTiket> getAllJenisTiket() {
+  @Override
+  public List<JenisTiket> ambilSemua() {
     List<JenisTiket> jenisTiketList = new ArrayList<>();
     String sql = "SELECT * FROM jenis_tiket";
 
@@ -34,7 +35,12 @@ public class JenisTiketDAO {
     return jenisTiketList;
   }
 
-  public List<JenisTiket> getAllJenisTiketByIdJadwal(int idJadwal) {
+  @Override
+  public JenisTiket ambilById(Integer id) {
+    return null;
+  }
+
+  public List<JenisTiket> getAllByIdJadwal(int idJadwal) {
     List<JenisTiket> jenisTiketJadwal = new ArrayList<>();
     String sql = "SELECT jt.*, (jdt.kuota - COALESCE(SUM(dp.jumlah), 0)) AS sisa_kuota " +
         "FROM jenis_tiket jt " +
@@ -65,7 +71,8 @@ public class JenisTiketDAO {
     return jenisTiketJadwal;
   }
 
-  public void insertJenisTiket(JenisTiket jenisTiket) {
+  @Override
+  public void save(JenisTiket jenisTiket) {
     String sql = "INSERT INTO jenis_tiket (nama_jenis, fasilitas, faktor_harga) VALUES (?, ?, ?)";
 
     try (Connection conn = Koneksi.getConnection();
@@ -80,7 +87,8 @@ public class JenisTiketDAO {
     }
   }
 
-  public void updateJenisTiket(JenisTiket jenisTiket) {
+  @Override
+  public void update(JenisTiket jenisTiket) {
     String sql = "UPDATE jenis_tiket SET nama_jenis = ?, fasilitas = ?, faktor_harga = ? WHERE id_tiket = ?";
 
     try (Connection conn = Koneksi.getConnection();
@@ -96,7 +104,8 @@ public class JenisTiketDAO {
     }
   }
 
-  public void deleteJenisTiket(int idTiket) {
+  @Override
+  public void delete(Integer idTiket) {
     String sql = "DELETE FROM jenis_tiket WHERE id_tiket = ?";
 
     try (Connection conn = Koneksi.getConnection();
