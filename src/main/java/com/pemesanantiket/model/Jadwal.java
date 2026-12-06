@@ -1,5 +1,7 @@
 package com.pemesanantiket.model;
 
+import com.pemesanantiket.Utils.*;
+
 public class Jadwal {
   private int idJadwal;
   private String namaEvent;
@@ -16,8 +18,16 @@ public class Jadwal {
     this.lokasiEvent = lokasiEvent;
     this.tanggal = tanggal;
     this.jam = jam;
-    this.hargaDasar = hargaDasar;
+    setHargaDasar(hargaDasar);
     this.foto = foto;
+  }
+
+  public void setHargaDasar(double hargaDasar) {
+    if (hargaDasar <= 0) {
+      Popup.showError("Error Input", "Harga dasar harus lebih besar dari 0.");
+    } else {
+      this.hargaDasar = hargaDasar;
+    }
   }
 
   public int getIdJadwal() {
