@@ -520,7 +520,7 @@ public class DbAdmin {
         return;
       }
 
-      jadwalDAO.insertJadwal(new Jadwal(0, nama, lokasi, tanggal, jam, harga, foto));
+      jadwalDAO.save(new Jadwal(0, nama, lokasi, tanggal, jam, harga, foto));
       Popup.showInfo("Sukses", "Jadwal event berhasil ditambahkan.");
       resetFormJadwal();
       loadJadwal();
@@ -547,7 +547,7 @@ public class DbAdmin {
         foto = "fotoKonser.png";
       }
 
-      jadwalDAO.updateJadwal(
+      jadwalDAO.update(
           new Jadwal(selectedJadwal.getIdJadwal(), nama, lokasi, tanggal, jam, harga,
               foto));
       Popup.showInfo("Sukses", "Jadwal event berhasil diperbarui.");

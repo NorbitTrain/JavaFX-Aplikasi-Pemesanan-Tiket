@@ -9,7 +9,62 @@ import java.util.List;
 import com.pemesanantiket.config.Koneksi;
 import com.pemesanantiket.model.Jadwal;
 
-public class JadwalDAO {
+public class JadwalDAO implements Dao<Jadwal, Integer> {
+
+  @Override
+  public List<Jadwal> ambilSemua() {
+    return getAllJadwal();
+  }
+
+  @Override
+  public Jadwal ambilById(Integer id) {
+    return null;
+  }
+
+  @Override
+  public void save(Jadwal jadwal) {
+    String sql = "INSERT INTO jadwal (nama_event, lokasi_event, tanggal, jam, harga_dasar, foto) VALUES (?, ?, ?, ?, ?, ?)";
+
+    try (Connection conn = Koneksi.getConnection();
+        PreparedStatement ps = conn.prepareStatement(sql)) {
+      ps.setString(1, jadwal.getNamaEvent());
+      ps.setString(2, jadwal.getLokasiEvent());
+      ps.setString(3, jadwal.getTanggal());
+      ps.setString(4, jadwal.getJam());
+      ps.setDouble(5, jadwal.getHargaDasar());
+      ps.setString(6, jadwal.getFoto());
+
+      ps.executeUpdate();
+    } catch (Exception e) {
+      System.out.println("Error DAO Insert Jadwal: " + e.getMessage());
+    }
+  }
+
+  @Override
+  public void update(Jadwal jadwal) {
+    String sql = "UPDATE jadwal SET nama_event = ?, lokasi_event = ?, tanggal = ?, jam = ?, harga_dasar = ?, foto = ? WHERE id_jadwal = ?";
+
+    try (Connection conn = Koneksi.getConnection();
+        PreparedStatement ps = conn.prepareStatement(sql)) {
+      ps.setString(1, jadwal.getNamaEvent());
+      ps.setString(2, jadwal.getLokasiEvent());
+      ps.setString(3, jadwal.getTanggal());
+      ps.setString(4, jadwal.getJam());
+      ps.setDouble(5, jadwal.getHargaDasar());
+      ps.setString(6, jadwal.getFoto());
+      ps.setInt(7, jadwal.getIdJadwal());
+
+      ps.executeUpdate();
+    } catch (Exception e) {
+      System.out.println("Error DAO Update Jadwal: " + e.getMessage());
+    }
+  }
+
+  @Override
+  public void delete(Integer id) {
+    deleteJadwal(id);
+  }
+
   public List<Jadwal> getAllJadwal() {
     List<Jadwal> listJadwal = new ArrayList<>();
 
@@ -35,43 +90,6 @@ public class JadwalDAO {
       System.out.println("Error DAO Jadwal: " + e.getMessage());
     }
     return listJadwal;
-  }
-
-  public void insertJadwal(Jadwal jadwal) {
-    String sql = "INSERT INTO jadwal (nama_event, lokasi_event, tanggal, jam, harga_dasar, foto) VALUES (?, ?, ?, ?, ?, ?)";
-
-    try (Connection conn = Koneksi.getConnection();
-        PreparedStatement ps = conn.prepareStatement(sql)) {
-      ps.setString(1, jadwal.getNamaEvent());
-      ps.setString(2, jadwal.getLokasiEvent());
-      ps.setString(3, jadwal.getTanggal());
-      ps.setString(4, jadwal.getJam());
-      ps.setDouble(5, jadwal.getHargaDasar());
-      ps.setString(6, jadwal.getFoto());
-
-      ps.executeUpdate();
-    } catch (Exception e) {
-      System.out.println("Error DAO Insert Jadwal: " + e.getMessage());
-    }
-  }
-
-  public void updateJadwal(Jadwal jadwal) {
-    String sql = "UPDATE jadwal SET nama_event = ?, lokasi_event = ?, tanggal = ?, jam = ?, harga_dasar = ?, foto = ? WHERE id_jadwal = ?";
-
-    try (Connection conn = Koneksi.getConnection();
-        PreparedStatement ps = conn.prepareStatement(sql)) {
-      ps.setString(1, jadwal.getNamaEvent());
-      ps.setString(2, jadwal.getLokasiEvent());
-      ps.setString(3, jadwal.getTanggal());
-      ps.setString(4, jadwal.getJam());
-      ps.setDouble(5, jadwal.getHargaDasar());
-      ps.setString(6, jadwal.getFoto());
-      ps.setInt(7, jadwal.getIdJadwal());
-
-      ps.executeUpdate();
-    } catch (Exception e) {
-      System.out.println("Error DAO Update Jadwal: " + e.getMessage());
-    }
   }
 
   public boolean deleteJadwal(int idJadwal) {
